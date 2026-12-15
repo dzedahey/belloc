@@ -57,7 +57,7 @@ class Target:
             return self.orig
         if os.path.exists(self.orig):
             os.remove(self.orig)
-            print("файл абноўлены Steam — стары .orig адкінуты:", os.path.basename(self.path))
+            print("файл гульні абноўлены — стары .orig адкінуты:", os.path.basename(self.path))
         shutil.copyfile(self.path, self.orig)
         return self.orig
 
