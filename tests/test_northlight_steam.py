@@ -78,21 +78,24 @@ class NorthlightSteam(unittest.TestCase):
         self.assertEqual((done, stale), (1, 0))
 
     def test_control_apply_extract_and_restore(self):
-        p = translation(steam.CONTROL, {"one": "Адзін", "new": "Новы", "ru_only": "З рускай", "stale": "Стары"},
-                        {"one": "One", "new": "New", "ru_only": "Русский", "stale": "Previous"})
+        p = translation(steam.CONTROL, {"one": "Адзін", "new": "Новы", "ru_only": "З рускай", "stale": "Стары",
+                                        "ru_stale": "Састарэлы"},
+                        {"one": "One", "new": "New", "ru_only": "Русский", "stale": "Previous",
+                         "ru_stale": "Раньше"})
         source, target = steam.inputs(self.root, p)
         control_fixture(source, [("one", "One"), ("new", "New"), ("stale", "Current")])
-        control_fixture(target, [("one", "Один"), ("one", ""), ("ru_only", "Русский"), ("stale", "Предыдущий")])
+        control_fixture(target, [("one", "Один"), ("one", ""), ("ru_only", "Русский"), ("stale", "Предыдущий"),
+                                 ("ru_stale", "Сейчас")])
         originals = [Path(t.path).read_bytes() for t in target]
         loc = SimpleNamespace(game_dir=self.root, section=lambda _: p["northlight"], steam_buildid=lambda: "42")
         dest = self.root / "source"
         adapter.extract(loc, dest)
         self.assertEqual(json.loads((dest / "en.json").read_text(encoding="utf-8"))["strings"]["new"], "New")
-        self.assertEqual(adapter.apply(self.root, p), {"strings": 3, "stale": 1})
+        self.assertEqual(adapter.apply(self.root, p), {"strings": 3, "stale": 2})
         arc = legacy.Archive(*(t.path for t in target), 9)
         self.assertEqual(rmd.parse_st(arc.read("string_table.bin")),
                          [("one", "Адзін"), ("one", "Адзін"), ("ru_only", "З рускай"),
-                          ("stale", "Current"), ("new", "Новы")])
+                          ("stale", "Current"), ("ru_stale", "Сейчас"), ("new", "Новы")])
         adapter.restore(self.root, p)
         self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
 

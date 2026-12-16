@@ -171,7 +171,7 @@ def translated_rows(kind, en, rows, p):
         source = en.get(key)
         if kind == CONTROL:
             source = source or old.get(key)
-            value = en.get(key, "")
+            value = en.get(key, value)
         translated = translations.get(key)
         if key in keep and source is not None:
             value = source
