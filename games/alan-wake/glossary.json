@@ -6,8 +6,9 @@
   "Agent Robert Nightingale": {
    "bel": "агент Роберт Найцінгейл"
   },
-  "Al (Alan)": {
-   "bel": "Ал"
+  "Al": {
+   "bel": "Ал",
+   "note": "Скарот ад Alan."
   },
   "Alan Wake": {
    "bel": "Алан Уэйк"
@@ -54,14 +55,16 @@
   "battery": {
    "bel": "батарэйка"
   },
-  "Birch (orderly)": {
-   "bel": "санітар Бірч"
+  "Birch": {
+   "bel": "Бірч",
+   "note": "Санітар."
   },
   "Bird Leg Cabin": {
    "bel": "дом Бёрд-Лег"
   },
-  "boost (flashlight)": {
-   "bel": "узмацніць (ліхтарык)"
+  "boost": {
+   "bel": "узмацніць",
+   "note": "Пра ліхтарык."
   },
   "Bright Falls": {
    "bel": "Брайт-Фолс"
@@ -129,8 +132,11 @@
   "Dr. Emil Hartman": {
    "bel": "доктар Эміль Хартман"
   },
-  "Elder God / Children of the Elder God": {
-   "bel": "Старэйшы Бог / Дзеці Старэйшага Бога"
+  "Elder God": {
+   "bel": "Старэйшы Бог"
+  },
+  "Children of the Elder God": {
+   "bel": "Дзеці Старэйшага Бога"
   },
   "Elderwood National Park": {
    "bel": "нацыянальны парк Элдэрвуд"
@@ -138,8 +144,11 @@
   "Emerson": {
    "bel": "Эмерсан"
   },
-  "Enabled / Disabled": {
-   "bel": "Уключаны / Выключаны"
+  "Enabled": {
+   "bel": "Уключаны"
+  },
+  "Disabled": {
+   "bel": "Выключаны"
   },
   "Episode 1: Nightmare": {
    "bel": "Эпізод 1: Кашмар"
@@ -186,8 +195,11 @@
   "Janes": {
    "bel": "Джэйнс"
   },
-  "KBF-FM / The Night Owl": {
-   "bel": "KBF-FM / «Начная сава»"
+  "KBF-FM": {
+   "bel": "KBF-FM"
+  },
+  "The Night Owl": {
+   "bel": "«Начная сава»"
   },
   "Lady of the Light": {
    "bel": "Пані Святла"
@@ -198,14 +210,20 @@
   "Lovers' Peak": {
    "bel": "Лаверз-Пік"
   },
-  "Majestic (motel)": {
+  "Majestic": {
    "bel": "матэль «Majestic»"
   },
-  "manuscript / manuscript page": {
-   "bel": "рукапіс / старонка рукапісу"
+  "manuscript": {
+   "bel": "рукапіс"
   },
-  "Milt Peabody / Lorna Miles": {
-   "bel": "Мілт Пібадзі / Лорна Майлз"
+  "manuscript page": {
+   "bel": "старонка рукапісу"
+  },
+  "Milt Peabody": {
+   "bel": "Мілт Пібадзі"
+  },
+  "Lorna Miles": {
+   "bel": "Лорна Майлз"
   },
   "Mirror Peak": {
    "bel": "Мірар-Пік"
@@ -222,8 +240,14 @@
   "Mulligan": {
    "bel": "Маліган"
   },
-  "New Game / Continue Game / Load Game": {
-   "bel": "Новая гульня / Працягнуць гульню / Загрузіць гульню"
+  "New Game": {
+   "bel": "Новая гульня"
+  },
+  "Continue Game": {
+   "bel": "Працягнуць гульню"
+  },
+  "Load Game": {
+   "bel": "Загрузіць гульню"
   },
   "New York": {
    "bel": "Нью-Ёрк"
@@ -258,14 +282,20 @@
   "Paul Randolph": {
    "bel": "Пол Рэндальф"
   },
-  "Pick up X / Picked up X": {
-   "bel": "Узяць X / Узята X"
+  "Pick up": {
+   "bel": "Узяць"
+  },
+  "Picked up": {
+   "bel": "Узята"
   },
   "Poets of the Fall": {
    "bel": "Poets of the Fall"
   },
-  "Possessed object / poltergeist": {
-   "bel": "апанаваны прадмет / палтэргейст"
+  "Possessed object": {
+   "bel": "апанаваны прадмет"
+  },
+  "poltergeist": {
+   "bel": "палтэргейст"
   },
   "Previously on Alan Wake": {
    "bel": "Раней у «Alan Wake»"
@@ -273,8 +303,11 @@
   "Quit": {
    "bel": "Выйсці"
   },
-  "radio show / TV show": {
-   "bel": "радыёперадача / тэлеперадача"
+  "radio show": {
+   "bel": "радыёперадача"
+  },
+  "TV show": {
+   "bel": "тэлеперадача"
   },
   "Rain Cove Point": {
    "bel": "Рэйн-Коў-Пойнт"
@@ -297,11 +330,15 @@
   "Sheriff Sarah Breaker": {
    "bel": "шэрыф Сара Брэйкер"
   },
-  "shotgun / pump-action shotgun": {
-   "bel": "драбавік / помпавы драбавік"
+  "shotgun": {
+   "bel": "драбавік"
   },
-  "sign (collectible)": {
-   "bel": "шыльда"
+  "pump-action shotgun": {
+   "bel": "помпавы драбавік"
+  },
+  "sign": {
+   "bel": "шыльда",
+   "note": "Калекцыйны прадмет."
   },
   "Subtitles": {
    "bel": "Субтытры"
@@ -309,8 +346,11 @@
   "supply cache": {
    "bel": "схованка"
   },
-  "Taken (the Taken)": {
-   "bel": "Апанаваныя (Апанаваны)"
+  "Taken": {
+   "bel": "Апанаваныя",
+   "alt": [
+    "Апанаваны"
+   ]
   },
   "The Clicker": {
    "bel": "Пстрыкач"
@@ -318,8 +358,11 @@
   "The Sudden Stop": {
    "bel": "«Раптоўны прыпынак»"
   },
-  "Thomas Zane / Tom Zane": {
-   "bel": "Томас Зэйн / Том Зэйн"
+  "Thomas Zane": {
+   "bel": "Томас Зэйн"
+  },
+  "Tom Zane": {
+   "bel": "Том Зэйн"
   },
   "Thornton": {
    "bel": "Торнтан"
@@ -342,7 +385,7 @@
   "Walter Snyder": {
    "bel": "Уолтэр Снайдэр"
   },
-  "Washington (state)": {
+  "Washington": {
    "bel": "штат Вашынгтон"
   },
   "Well-Lit Room": {

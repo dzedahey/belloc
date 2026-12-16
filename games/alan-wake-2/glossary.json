@@ -134,8 +134,11 @@
     "Cathy": {
       "bel": "Кэці"
     },
-    "Charline / Charlie": {
-      "bel": "Шарлін / Чарлі"
+    "Charline": {
+      "bel": "Шарлін"
+    },
+    "Charlie": {
+      "bel": "Чарлі"
     },
     "Chester": {
       "bel": "Чэстэр"
@@ -152,8 +155,11 @@
     "Darrel": {
       "bel": "Дарэл"
     },
-    "Diana Marmont / Jules Marmont": {
-      "bel": "Дыяна Мармонт / Жуль Мармонт"
+    "Diana Marmont": {
+      "bel": "Дыяна Мармонт"
+    },
+    "Jules Marmont": {
+      "bel": "Жуль Мармонт"
     },
     "Donna": {
       "bel": "Дона"
@@ -167,8 +173,11 @@
     "Dr. Emil Hartman": {
       "bel": "доктар Эміль Хартман"
     },
-    "Dylan / P6": {
-      "bel": "Дылан / P6"
+    "Dylan": {
+      "bel": "Дылан"
+    },
+    "P6": {
+      "bel": "P6"
     },
     "Ed Randall": {
       "bel": "Эд Рэндал"
@@ -218,14 +227,20 @@
     "Huotari": {
       "bel": "Хуатары"
     },
-    "Ilmari / Jaakoppi Huotari": {
-      "bel": "Ільмары / Яакопі Хуатары"
+    "Ilmari Huotari": {
+      "bel": "Ільмары Хуатары"
     },
-    "Ilmo Koskela / Jaakko": {
-      "bel": "Ільма Каскела / Яака"
+    "Jaakoppi Huotari": {
+      "bel": "Яакопі Хуатары"
     },
-    "Ilmo Koskela / Jaakko Koskela": {
-      "bel": "Ільма Каскела / Яака Каскела"
+    "Ilmo Koskela": {
+      "bel": "Ільма Каскела"
+    },
+    "Jaakko": {
+      "bel": "Яака"
+    },
+    "Jaakko Koskela": {
+      "bel": "Яака Каскела"
     },
     "Jack Daniels": {
       "bel": "доктар Джэк Дэніэлс"
@@ -251,8 +266,11 @@
     "Jesse Faden": {
       "bel": "Джэсі Фэйдэн"
     },
-    "Jim Figamore / Terry": {
-      "bel": "Джым Фігамор / Тэры"
+    "Jim Figamore": {
+      "bel": "Джым Фігамор"
+    },
+    "Terry": {
+      "bel": "Тэры"
     },
     "Joel Skarsgaard": {
       "bel": "Джоэл Скарсгард"
@@ -359,14 +377,20 @@
     "Moosefest": {
       "bel": "Свята лася"
     },
-    "Mr. Door / Warlin Door": {
-      "bel": "Містар Дор / Уорлін Дор"
+    "Mr. Door": {
+      "bel": "Містар Дор"
+    },
+    "Warlin Door": {
+      "bel": "Уорлін Дор"
     },
     "Mr. Drippy": {
       "bel": "Містар Дрыпі"
     },
-    "Mulligan / Thornton": {
-      "bel": "Маліган / Торнтан"
+    "Mulligan": {
+      "bel": "Маліган"
+    },
+    "Thornton": {
+      "bel": "Торнтан"
     },
     "Nelson": {
       "bel": "Нэльсан"
@@ -380,14 +404,20 @@
     "Norman MacDonald": {
       "bel": "Норман Макдональд"
     },
-    "O. Cragg / T. Howard": {
-      "bel": "О. Крэг / Т. Хоўард"
+    "O. Cragg": {
+      "bel": "О. Крэг"
+    },
+    "T. Howard": {
+      "bel": "Т. Хоўард"
     },
     "OH": {
       "bel": "НД"
     },
-    "Odin Anderson / Tor Anderson": {
-      "bel": "Одзін Андэрсан / Тор Андэрсан"
+    "Odin Anderson": {
+      "bel": "Одзін Андэрсан"
+    },
+    "Tor Anderson": {
+      "bel": "Тор Андэрсан"
     },
     "Officer Lightfoot": {
       "bel": "афіцэр Лайтфут"
@@ -461,8 +491,11 @@
     "Scratch": {
       "bel": "Скрэтч / Містар Скрэтч"
     },
-    "Shawn Ashmore / Shawn": {
-      "bel": "Шон Эшмор / Шон"
+    "Shawn Ashmore": {
+      "bel": "Шон Эшмор"
+    },
+    "Shawn": {
+      "bel": "Шон"
     },
     "Shoebox": {
       "bel": "Абутковая скрынка"
@@ -482,9 +515,6 @@
     "Ted": {
       "bel": "Тэд"
     },
-    "Ted / Marge": {
-      "bel": "Тэд / Мардж"
-    },
     "Ted Lane": {
       "bel": "Тэд Лэйн"
     },
@@ -497,14 +527,20 @@
     "Thomas Seine": {
       "bel": "Томас Сэйне"
     },
-    "Thomas Zane / Tom Zane": {
-      "bel": "Томас Зэйн / Том Зэйн"
+    "Thomas Zane": {
+      "bel": "Томас Зэйн"
+    },
+    "Tom Zane": {
+      "bel": "Том Зэйн"
     },
     "Threshold Experimentation": {
       "bel": "Эксперыменты з Разломам"
     },
-    "Tim Breaker / Sheriff Breaker": {
-      "bel": "Цім Брэйкер / шэрыф Брэйкер"
+    "Tim Breaker": {
+      "bel": "Цім Брэйкер"
+    },
+    "Sheriff Breaker": {
+      "bel": "шэрыф Брэйкер"
     },
     "Time Breaker Solidifier": {
       "bel": "Ушчыльняльнік Разбуральнікаў часу"
@@ -536,8 +572,11 @@
     "Walter": {
       "bel": "Уолтэр"
     },
-    "Wendy Davis / Gil Davis": {
-      "bel": "Вэндзі Дэйвіс / Гіл Дэйвіс"
+    "Wendy Davis": {
+      "bel": "Вэндзі Дэйвіс"
+    },
+    "Gil Davis": {
+      "bel": "Гіл Дэйвіс"
     },
     "Wildlife Rescue": {
       "bel": "служба выратавання дзікіх жывёл"
@@ -571,8 +610,11 @@
     "Campaign Worker": {
       "bel": "Агітатар"
     },
-    "Case / Cold Case": {
-      "bel": "справа / нераскрытая справа"
+    "Case": {
+      "bel": "справа"
+    },
+    "Cold Case": {
+      "bel": "нераскрытая справа"
     },
     "Case Board": {
       "bel": "Дошка справы"
@@ -586,8 +628,11 @@
     "Charm Bracelet": {
       "bel": "бранзалет"
     },
-    "Clue / Evidence": {
-      "bel": "зачэпка / доказ"
+    "Clue": {
+      "bel": "зачэпка"
+    },
+    "Evidence": {
+      "bel": "доказ"
     },
     "Co-Heads of Research": {
       "bel": "сукіраўнікі даследчага аддзела"
@@ -631,26 +676,36 @@
     "FBC Pistol": {
       "bel": "пісталет ФБК"
     },
-    "Flare / Hand Flare": {
+    "Flare": {
+      "bel": "фальшфеер"
+    },
+    "Hand Flare": {
       "bel": "фальшфеер"
     },
     "Flare Gun": {
       "bel": "ракетніца"
     },
-    "Flare Gun / Rocket Flare": {
-      "bel": "ракетніца / сігнальная ракета"
-    },
     "Flashbang": {
       "bel": "святлошумавая граната"
     },
-    "Flashlight / Boost": {
-      "bel": "ліхтарык / узмацніць, узмацненне"
+    "Flashlight": {
+      "bel": "ліхтарык"
+    },
+    "Boost": {
+      "bel": "узмацніць",
+      "note": "Пра ліхтарык.",
+      "alt": [
+        "узмацненне"
+      ]
     },
     "Float Builder": {
       "bel": "Майстар платформаў"
     },
-    "Gear / Items": {
-      "bel": "«Рыштунак» / «Прадметы»"
+    "Gear": {
+      "bel": "«Рыштунак»"
+    },
+    "Items": {
+      "bel": "«Прадметы»"
     },
     "Get Up and Go Pills": {
       "bel": "пігулкі «Устань і ідзі»"
@@ -769,7 +824,10 @@
     "Tactical Pump-Action Shotgun": {
       "bel": "тактычны помпавы драбавік"
     },
-    "Taken Bruiser / tank": {
+    "Taken Bruiser": {
+      "bel": "апанаваны здаравяк"
+    },
+    "tank": {
       "bel": "апанаваны здаравяк"
     },
     "Taken Cultists": {
@@ -802,14 +860,17 @@
     "clearance": {
       "bel": "допуск"
     },
-    "containment cell / the cell": {
+    "containment cell": {
+      "bel": "ізалятар"
+    },
+    "the cell": {
       "bel": "ізалятар"
     },
     "fuse": {
       "bel": "засцерагальнік"
     },
-    "fuse / fuse box": {
-      "bel": "засцерагальнік / скрыня з засцерагальнікамі"
+    "fuse box": {
+      "bel": "скрыня з засцерагальнікамі"
     },
     "intercom": {
       "bel": "інтэркам"
@@ -843,8 +904,11 @@
     "löyly": {
       "bel": "löyly"
     },
-    "nakki / näkki": {
-      "bel": "nakki / näkki"
+    "nakki": {
+      "bel": "nakki"
+    },
+    "näkki": {
+      "bel": "näkki"
     },
     "puukko": {
       "bel": "puukko"
@@ -863,8 +927,11 @@
     "Barrows University": {
       "bel": "Універсітэт Бэраўз"
     },
-    "Boatyard / Billie's Boat Yard": {
-      "bel": "верф / верф Білі"
+    "Boatyard": {
+      "bel": "верф"
+    },
+    "Billie's Boat Yard": {
+      "bel": "верф Білі"
     },
     "Bony-Legged Path": {
       "bel": "Сцежка Касцяной Нагі"
@@ -881,8 +948,11 @@
     "Bright Falls Herald": {
       "bel": "«Брайт-Фолс Геральд»"
     },
-    "Bunker Woods / Abandoned Bunker": {
-      "bel": "лес каля бункера / закінуты бункер"
+    "Bunker Woods": {
+      "bel": "лес каля бункера"
+    },
+    "Abandoned Bunker": {
+      "bel": "закінуты бункер"
     },
     "Caldera Street Plaza": {
       "bel": "плошча Калдэра-стрыт"
@@ -890,8 +960,11 @@
     "Caldera Street Station": {
       "bel": "станцыя «Калдэра-стрыт»"
     },
-    "Cascade / Olympic Ranges": {
-      "bel": "Каскадныя / Алімпійскія горы"
+    "Cascade": {
+      "bel": "Каскадныя горы"
+    },
+    "Olympic Ranges": {
+      "bel": "Алімпійскія горы"
     },
     "Cauldron Lake": {
       "bel": "возера Колдран"
@@ -956,8 +1029,11 @@
     "Lighthouse Trailer Park": {
       "bel": "трэйлерны парк «Маяк»"
     },
-    "Main Street / Downtown": {
-      "bel": "Мэйн-стрыт / цэнтр горада"
+    "Main Street": {
+      "bel": "Мэйн-стрыт"
+    },
+    "Downtown": {
+      "bel": "цэнтр горада"
     },
     "Mirror Peak": {
       "bel": "Мірар-Пік"
@@ -965,8 +1041,11 @@
     "Mortar Falls": {
       "bel": "вадаспад Ступа"
     },
-    "New York / NYPD": {
-      "bel": "Нью-Ёрк / паліцыя Нью-Ёрка"
+    "New York": {
+      "bel": "Нью-Ёрк"
+    },
+    "NYPD": {
+      "bel": "паліцыя Нью-Ёрка"
     },
     "Nice Tackle Shop Woman": {
       "bel": "«Мілая жанчына з крамы снасцей»"
@@ -974,8 +1053,11 @@
     "Nite’s Diner": {
       "bel": "закусачная «Nite’s Diner»"
     },
-    "Oceanview Hotel / Motel": {
-      "bel": "матэль «Оўшэнв’ю» / гасцініца «Оўшэнв’ю»"
+    "Oceanview Hotel": {
+      "bel": "гасцініца «Оўшэнв’ю»"
+    },
+    "Oceanview Motel": {
+      "bel": "матэль «Оўшэнв’ю»"
     },
     "Oh Deer Diner": {
       "bel": "закусачная «Oh Deer Diner»"
@@ -986,8 +1068,11 @@
     "Pacific Northwest": {
       "bel": "Ціхаакіянскі Паўночны Захад"
     },
-    "Parliament Tower / Tower Plaza": {
-      "bel": "Парламенц-таўэр / плошча Таўэр"
+    "Parliament Tower": {
+      "bel": "Парламенц-таўэр"
+    },
+    "Tower Plaza": {
+      "bel": "плошча Таўэр"
     },
     "Parliament Tower Plaza": {
       "bel": "плошча Парламенц-таўэр"
@@ -1076,9 +1161,6 @@
       "bel": "АУР",
       "note": "Абрэвіятура сярэдняга роду."
     },
-    "AWE / Altered World Event": {
-      "bel": "АУР / Анамальнае ўзрушэнне рэальнасці"
-    },
     "Admin": {
       "bel": "Адміністратар"
     },
@@ -1097,8 +1179,11 @@
     "Assistant Researcher": {
       "bel": "памочнік даследчыка"
     },
-    "Barbara Morgan / Barb": {
-      "bel": "Барбара Морган / Барб"
+    "Barbara Morgan": {
+      "bel": "Барбара Морган"
+    },
+    "Barb": {
+      "bel": "Барб"
     },
     "Black Rock": {
       "bel": "Чорны камень"
@@ -1112,14 +1197,20 @@
     "Category Orange risk status": {
       "bel": "аранжавы ўзровень рызыкі"
     },
-    "Christopher Greenhill / Chris": {
-      "bel": "Крыстафер Грынхіл / Крыс"
+    "Christopher Greenhill": {
+      "bel": "Крыстафер Грынхіл"
+    },
+    "Chris": {
+      "bel": "Крыс"
     },
     "Cult of the Word": {
       "bel": "Культ Слова"
     },
-    "Dallas / Kansas": {
-      "bel": "Далас / Канзас"
+    "Dallas": {
+      "bel": "Далас"
+    },
+    "Kansas": {
+      "bel": "Канзас"
     },
     "Dark Place": {
       "bel": "Цёмнае Месца"
@@ -1142,11 +1233,17 @@
     "Director": {
       "bel": "дырэктарка"
     },
-    "Echo / Echoes": {
-      "bel": "Водгулле / водгуллі"
+    "Echo": {
+      "bel": "Водгулле"
     },
-    "FBC / Federal Bureau of Control": {
-      "bel": "ФБК / Федэральнае бюро кантролю"
+    "Echoes": {
+      "bel": "водгуллі"
+    },
+    "FBC": {
+      "bel": "ФБК"
+    },
+    "Federal Bureau of Control": {
+      "bel": "Федэральнае бюро кантролю"
     },
     "FBI": {
       "bel": "ФБР"
@@ -1166,8 +1263,11 @@
     "Holding & Observation": {
       "bel": "Утрыманне і назіранне"
     },
-    "Hubert / Hester": {
-      "bel": "Х’юберт / Хестэр"
+    "Hubert": {
+      "bel": "Х’юберт"
+    },
+    "Hester": {
+      "bel": "Хестэр"
     },
     "Initiation": {
       "bel": "«Ініцыяцыя»"
@@ -1199,8 +1299,11 @@
     "Luck and Probability Department": {
       "bel": "Аддзел удачы і імавернасці"
     },
-    "Midsummer / Midsummer's Eve": {
-      "bel": "Купалле / купальская ноч"
+    "Midsummer": {
+      "bel": "Купалле"
+    },
+    "Midsummer's Eve": {
+      "bel": "купальская ноч"
     },
     "Missing FBI Agent": {
       "bel": "«Зніклы агент ФБР»"
@@ -1214,8 +1317,8 @@
     "Object of Power": {
       "bel": "прадмет сілы"
     },
-    "Object of Power / OOP": {
-      "bel": "прадмет сілы / ПС"
+    "OOP": {
+      "bel": "ПС"
     },
     "Oldest House": {
       "bel": "Найстарэйшы Дом"
@@ -1238,8 +1341,11 @@
     "Prince of Darkness": {
       "bel": "Князь Цемры"
     },
-    "Project Arbutus / Project Rhamnus": {
-      "bel": "праект «Арбутус» / «Рамнус»"
+    "Project Arbutus": {
+      "bel": "праект «Арбутус»"
+    },
+    "Project Rhamnus": {
+      "bel": "праект «Рамнус»"
     },
     "Prop item": {
       "bel": "прадмет рэквізіту"
@@ -1250,11 +1356,17 @@
     "Senior Researcher": {
       "bel": "старэйшы даследчык"
     },
-    "Shaded / Shaded Individuals": {
+    "Shaded": {
       "bel": "апанаваныя Ценем"
     },
-    "Shadow / Fade-Out": {
-      "bel": "Цень / Цені"
+    "Shaded Individuals": {
+      "bel": "апанаваныя Ценем"
+    },
+    "Shadow": {
+      "bel": "Цень"
+    },
+    "Fade-Out": {
+      "bel": "Цені"
     },
     "Source Point": {
       "bel": "крыніца"
@@ -1277,14 +1389,20 @@
     "Threshold event": {
       "bel": "падзея Разлому"
     },
-    "Tree of Life / World Tree": {
-      "bel": "Дрэва Жыцця / Сусветнае Дрэва"
+    "Tree of Life": {
+      "bel": "Дрэва Жыцця"
+    },
+    "World Tree": {
+      "bel": "Сусветнае Дрэва"
     },
     "Trench": {
       "bel": "Трэнч"
     },
-    "Watery Wanda / Shellie": {
-      "bel": "Уотэрская Ванда / марская пачвара Шэлі"
+    "Watery Wanda": {
+      "bel": "Уотэрская Ванда"
+    },
+    "Shellie": {
+      "bel": "марская пачвара Шэлі"
     },
     "Well-Lit Room": {
       "bel": "Ярка асветлены пакой"
@@ -1325,8 +1443,11 @@
     "mortar and pestle": {
       "bel": "ступа і таўкач"
     },
-    "nakki / näkki": {
-      "bel": "nakki / näkki"
+    "nakki": {
+      "bel": "nakki"
+    },
+    "näkki": {
+      "bel": "näkki"
     },
     "orange crowned warbler": {
       "bel": "рыжашапачны чарвяед"
@@ -1343,8 +1464,11 @@
     "procedural writing machines": {
       "bel": "працэдурныя пішучыя машыны"
     },
-    "ritual / ritual murder": {
-      "bel": "рытуал / рытуальнае забойства"
+    "ritual": {
+      "bel": "рытуал"
+    },
+    "ritual murder": {
+      "bel": "рытуальнае забойства"
     },
     "roasting bar": {
       "bel": "бар абсмажвання"
@@ -1379,14 +1503,20 @@
     "the Muse": {
       "bel": "Муза"
     },
-    "the Percolation / percolation": {
+    "the Percolation": {
+      "bel": "Заварванне"
+    },
+    "percolation": {
       "bel": "Заварванне"
     },
     "the Torchbearers": {
       "bel": "Факеланосцы"
     },
-    "the fed / feds": {
-      "bel": "федэрал / федэралы"
+    "the fed": {
+      "bel": "федэрал"
+    },
+    "feds": {
+      "bel": "федэралы"
     }
   }
 }
