@@ -99,6 +99,26 @@ class NorthlightSteam(unittest.TestCase):
         adapter.restore(self.root, p)
         self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
 
+    def test_locked_game_file_leaves_no_traces(self):
+        p = translation(steam.CONTROL, {"one": "Адзін"}, {"one": "One"})
+        source, target = steam.inputs(self.root, p)
+        control_fixture(source, [("one", "One")])
+        control_fixture(target, [("one", "Один")])
+        originals = [Path(t.path).read_bytes() for t in target]
+        copy = shutil.copyfile
+
+        def locked(src, dst, **kwargs):
+            if Path(dst) == Path(target[0].path):
+                raise PermissionError("synthetic lock")
+            return copy(src, dst, **kwargs)
+
+        with patch.object(steam.shutil, "copyfile", side_effect=locked):
+            with self.assertRaisesRegex(SystemExit, "synthetic lock"):
+                adapter.apply(self.root, p)
+        self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
+        self.assertFalse(any(Path(f).exists() for t in target for f in (t.orig, t.mark)))
+        self.assertEqual(adapter.apply(self.root, p), {"strings": 1, "stale": 0})
+
     def test_interrupted_install_is_recovered(self):
         p = translation(steam.CONTROL, {"one": "Адзін"}, {"one": "One"})
         source, target = steam.inputs(self.root, p)

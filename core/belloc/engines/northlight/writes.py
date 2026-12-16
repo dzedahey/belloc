@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Здымкі стану і адкат групы файлаў Northlight."""
 from contextlib import contextmanager
+import filecmp
 import os
 import shutil
 import tempfile
@@ -24,21 +25,44 @@ def transaction(targets):
     with tempfile.TemporaryDirectory(prefix="belloc-northlight-rollback-") as temp:
         snapshot = []
         for i, target in enumerate(targets):
+            files = []
             for j, path in enumerate((target.path, target.orig, target.mark)):
                 backup = os.path.join(temp, f"{i}-{j}")
                 exists = os.path.exists(path)
                 if exists:
                     shutil.copyfile(path, backup)
-                snapshot.append((path, backup, exists))
+                files.append((path, backup, exists))
+            snapshot.append(files)
         try:
             yield
-        except Exception:
-            for path, backup, exists in snapshot:
-                if exists:
-                    shutil.copyfile(backup, path)
-                elif os.path.exists(path):
-                    os.remove(path)
+        except Exception as exc:
+            failed = []
+            for game, orig, mark in snapshot:
+                if _put_back(*game):
+                    failed += [f[0] for f in (orig, mark) if not _put_back(*f)]
+                else:
+                    # файл гульні сапсаваны: .orig без .bel застаецца для recover()
+                    failed.append(game[0])
+                    _put_back(mark[0], None, False)
+            if failed:
+                names = ", ".join(map(os.path.basename, failed))
+                raise OSError(f"Не ўсе файлы вернутыя: {names}. Закрыйце гульню і паўтарыце") from exc
             raise
+
+
+def _put_back(path, backup, exists):
+    """Вярнуць адзін файл; False — не атрымалася, і ён не такі, як быў."""
+    try:
+        if exists:
+            shutil.copyfile(backup, path)
+        elif os.path.exists(path):
+            os.remove(path)
+    except OSError:
+        try:
+            return exists and filecmp.cmp(backup, path, shallow=False)
+        except OSError:
+            return False
+    return True
 
 
 def recover(pair, graphics=()):
