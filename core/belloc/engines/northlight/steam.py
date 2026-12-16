@@ -15,7 +15,7 @@ from ...install.paths import inside
 from ...install.target import Target, sha256
 from . import alan_font, aw2_archive as cotr, firebreak, legacy, rmd
 from .aw2_archive import require
-from .writes import file_state, transaction
+from .writes import file_state, recover, transaction
 
 SCHEMA = 6
 TABLE = "strings"
@@ -97,7 +97,7 @@ def check_path(p):
 
 def check_pair(pair):
     for target in pair:
-        if not Path(target.path).is_file() or Path(target.orig).is_file() != Path(target.mark).is_file():
+        if not Path(target.path).is_file() or (Path(target.mark).is_file() and not Path(target.orig).is_file()):
             raise SystemExit(VERIFY)
     if pair[0].replaced() != pair[1].replaced():
         raise SystemExit(VERIFY)
@@ -215,11 +215,12 @@ def alan_fonts(donors, p):
 
 
 def check_graphics(generic, overlay):
-    if not Path(generic.path).is_file() or Path(generic.orig).is_file() != Path(generic.mark).is_file():
+    if not Path(generic.path).is_file() or (Path(generic.mark).is_file() and not Path(generic.orig).is_file()):
         raise SystemExit(VERIFY)
     if Path(overlay.orig).exists() or (Path(overlay.path).exists() and not overlay.ours()):
         raise SystemExit("Па шляху заставак ужо ляжыць чужы файл. " + VERIFY)
-    if generic.ours() != overlay.ours() and not (generic.replaced() and overlay.ours()):
+    if Path(overlay.mark).is_file() and generic.ours() != overlay.ours() and not (
+            generic.replaced() and overlay.ours()):
         raise SystemExit(VERIFY)
 
 
@@ -240,6 +241,8 @@ def apply(game_dir, p, out, log):
     graphics = graphics_pair(game_dir, p)
     fonts = alan_donors(game_dir) if kind == ALAN_WAKE else []
     files = [*source, *target, *graphics, *(t for pair in fonts for t in pair)]
+    if not out:
+        recover(target, graphics)
     original = file_state(files)
     try:
         donors = []
@@ -314,6 +317,7 @@ def restore(game_dir, p, log):
     kind = mode(p)
     target = text_pair(game_dir, kind, target_language(kind))
     graphics = graphics_pair(game_dir, p)
+    recover(target, graphics)
     text_tracked = any(Path(x).exists() for t in target for x in (t.mark, t.orig))
     graphics_tracked = any(Path(x).exists() for t in graphics for x in (t.mark, t.orig))
     if text_tracked:

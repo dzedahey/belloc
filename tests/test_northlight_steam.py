@@ -96,6 +96,32 @@ class NorthlightSteam(unittest.TestCase):
         adapter.restore(self.root, p)
         self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
 
+    def test_interrupted_install_is_recovered(self):
+        p = translation(steam.CONTROL, {"one": "Адзін"}, {"one": "One"})
+        source, target = steam.inputs(self.root, p)
+        control_fixture(source, [("one", "One")])
+        control_fixture(target, [("one", "Один")])
+        originals = [Path(t.path).read_bytes() for t in target]
+        copy = shutil.copyfile
+
+        def killed(src, dst, **kwargs):
+            if Path(dst) == Path(target[1].path):
+                Path(dst).write_bytes(b"partial")
+                raise KeyboardInterrupt      # як закрыты лаўнчар: адкату няма
+            return copy(src, dst, **kwargs)
+
+        for resume in (adapter.restore, adapter.apply):
+            with patch.object(steam.shutil, "copyfile", side_effect=killed):
+                with self.assertRaises(KeyboardInterrupt):
+                    adapter.apply(self.root, p)
+            self.assertTrue(Path(target[1].orig).exists())
+            self.assertFalse(Path(target[1].mark).exists())
+            resume(self.root, p)
+        self.assertTrue(adapter.installed(self.root, p))
+        adapter.restore(self.root, p)
+        self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
+        self.assertFalse(any(Path(f).exists() for t in target for f in (t.orig, t.mark)))
+
     def test_alan_wake_requires_matching_pair_hashes(self):
         p = translation(steam.ALAN_WAKE, {"hello": "Вітаю"}, {"hello": "Hello"})
         _, target = steam.inputs(self.root, p)

@@ -14,7 +14,7 @@ from ...install.paths import inside
 from ...install.target import Target
 from . import aw2_archive as archive, rmd
 from .generic import FormatError
-from .writes import file_state, transaction
+from .writes import file_state, recover, transaction
 
 SCHEMA = 5
 DIR = "data_pack2/pc"
@@ -67,7 +67,7 @@ def _verify_text_pair(pair):
 
 def _verify_ownership(files, overlay):
     for t in files:
-        if Path(t.orig).exists() != Path(t.mark).exists():
+        if Path(t.mark).exists() and not Path(t.orig).exists():
             raise SystemExit(VERIFY)
     if Path(overlay.orig).exists() or (Path(overlay.path).exists() and not overlay.ours()):
         raise SystemExit("Па шляху заставак ужо ляжыць чужы файл. " + VERIFY)
@@ -107,6 +107,8 @@ def extract(loc, p, out):
 def apply(game_dir, p, out, log):
     hashes = _hashes(p)
     a, b, generic, overlay = targets = _files(game_dir)
+    if not out:
+        recover((a, b), (generic, overlay))
     _verify_ownership((a, b, generic), overlay)
     _verify_text_pair((a, b))
     if not Path(generic.path).is_file():
@@ -169,6 +171,7 @@ def apply(game_dir, p, out, log):
 
 def restore(game_dir, p, log):
     a, b, generic, overlay = targets = _files(game_dir)
+    recover((a, b), (generic, overlay))
     if not any(Path(t.mark).exists() or Path(t.orig).exists() for t in targets):
         log("Northlight: пераклад ужо выдалены")
         return
