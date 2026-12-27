@@ -82,47 +82,6 @@ class AppTest(Fixture):
         self.assertTrue(wait(lambda: len(seen) == 2 and not self.w.threads))
         self.assertEqual(sorted(seen), [("done", True), ("failed", True)])
 
-    def test_fonts_are_optional(self):
-        from test_ebb_fonts import fonts, offer
-        w, p = self.w, self.w.panel
-        self.assertTrue(p.fonts.isHidden())
-        entry = self.entry()
-        write_catalog_file(self.cat, {"schema": 1, "games": {fonts.GAME: entry}})
-        with patch.object(fonts, "WINDOWS", True):
-            w.load()
-            self.assertTrue(wait(lambda: w.refresh_btn.isEnabled()))
-            w.select(fonts.GAME)
-            self.assertTrue(p.fonts.isHidden())                  # пакета ў каталогу няма
-            row = p.item["row"]
-            row["entry"]["fonts"] = offer("1.2.2")
-            p.update_buttons()
-            self.assertFalse(p.fonts.isHidden())
-            self.assertTrue(p.fonts.install.isEnabled())
-            with patch.object(w, "start_process") as start:
-                w.update_all()
-                start.assert_not_called()
-                with patch.object(QMessageBox, "question", return_value=QMessageBox.No):
-                    p.fonts.install.click()
-                start.assert_not_called()
-                p.fonts.install.click()
-                self.assertIn("BepInEx", self.answers[-1])
-                self.assertFalse(p.fonts.install.isEnabled())
-                self.assertEqual(start.call_args.args[0], fonts.INSTALL)
-                start.call_args.args[3]("занята", True)
-                event = w.journal.groups()[0][0]
-                self.assertEqual(event.version, "1.2.2")
-                w.retry(event)
-                self.assertEqual(start.call_args.args[0], fonts.INSTALL)
-                start.call_args.args[2]({})
-                with patch.object(fonts, "status", return_value=fonts.Status("1", "2")):
-                    p.update_buttons()
-                    self.assertEqual(p.fonts.install.text(), "Абнавіць шрыфты")
-                    self.assertFalse(p.fonts.remove.isHidden())
-                    p.fonts.remove.click()
-                    self.assertEqual(start.call_args.args[0], fonts.REMOVE)
-                    start.call_args.args[2]({})
-                self.assertEqual(p.primary.text(), "Усталяваць")
-
     def test_install_and_remove(self):
         w, p = self.w, self.w.panel
         self.assertEqual(w.selected, "demo")                        # адзіная гульня выбрана адразу

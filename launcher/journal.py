@@ -18,10 +18,8 @@ from belloc.install import paths
 import games
 
 ACTIONS = {"install": "Усталёўка", "update": "Абнаўленне", "reinstall": "Пераўсталёўка",
-           "install_fonts": "Усталёўка шрыфтоў", "remove_fonts": "Выдаленне шрыфтоў",
            "remove": "Выдаленне", "launcher": "Абнаўленне лаўнчара", "catalog": "Загрузка каталога"}
 RESULT = {"install": "Усталявана", "update": "Абноўлена", "reinstall": "Усталявана нанова",
-          "install_fonts": "Шрыфты ўсталяваныя", "remove_fonts": "Шрыфты выдаленыя",
           "remove": "Выдалена", "launcher": "Гатова да перазапуску", "catalog": "Каталог загружаны"}
 PROBLEMS = {"busy": "Гульня запушчана", "error": "Памылка"}
 DAYS = 30

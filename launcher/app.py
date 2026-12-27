@@ -41,7 +41,6 @@ from belloc import catalog, downloads, steam
 from belloc.install import external
 
 from appearance import STYLE, icon, switch_icon
-import ebb_fonts
 import games
 from journal import Event, Journal
 import stub
@@ -566,45 +565,6 @@ class News(QFrame):
         self.hide()
 
 
-class FontControls(QWidget):
-    """Дадатковы плагін мае ўласную версію і кіруецца толькі ўручную."""
-
-    def __init__(self, window):
-        super().__init__()
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 5, 0, 0)
-        layout.setSpacing(7)
-        layout.addWidget(divider())
-        self.title = plain("", "caption", wrap=True)
-        self.note = plain("", "sub", wrap=True)
-        self.install = QPushButton()
-        self.remove = QPushButton("Выдаліць шрыфты")
-        self.install.setFixedHeight(40)
-        self.remove.setObjectName("remove")
-        for widget in (self.title, self.note, self.install, self.remove):
-            layout.addWidget(widget)
-        for button, action in ((self.install, ebb_fonts.INSTALL), (self.remove, ebb_fonts.REMOVE)):
-            button.setCursor(Qt.PointingHandCursor)
-            button.clicked.connect(lambda _, what=action: window.run_action(self.gid, what))
-
-    def refresh(self, row, busy):
-        state = ebb_fonts.status(row)
-        self.setVisible(state is not None)
-        if state is None:
-            return
-        self.gid = row["id"]
-        version = state.installed or state.available
-        if state.installed and state.can_install:
-            version += f" → {state.available}"
-        self.title.setText("Беларускія шрыфты" + (f" · {version}" if version else ""))
-        self.note.setText(state.problem or "Jost для інтэрфейсу, Literata для дыялогаў. Асобны плагін BepInEx.")
-        self.install.setText("Абнавіць шрыфты" if state.installed else "Усталяваць шрыфты")
-        self.install.setVisible(not state.installed or state.can_install)
-        self.install.setEnabled(not busy and state.can_install)
-        self.remove.setVisible(bool(state.installed))
-        self.remove.setEnabled(not busy)
-
-
 class Panel(QScrollArea):
     """Вокладка, версія і дзеянне заўсёды перад падрабязнасцямі перакладу."""
 
@@ -662,8 +622,6 @@ class Panel(QScrollArea):
         self.folder.setObjectName("link")
         self.folder.clicked.connect(window.pick_folder)
         self.lay.addWidget(self.folder)
-        self.fonts = FontControls(window)
-        self.lay.addWidget(self.fonts)
 
         self.lay.addSpacing(6)
         self.lay.addWidget(divider())
@@ -815,7 +773,6 @@ class Panel(QScrollArea):
         if item is None:
             return
         row, busy = item["row"], self.window.busy
-        self.fonts.refresh(row, busy)
         act = games.action(row) if row is not None else None
         installed = row is not None and row["state"] in ("installed", "unknown")
         if act:
@@ -1300,9 +1257,6 @@ class Window(QMainWindow):
             return
         games.refresh(row)
         self.refresh_item(event.gid)
-        if event.action in ebb_fonts.ACTIONS:
-            self.run_action(event.gid, event.action)
-            return
         remove = event.action == "remove"
         if (remove and row["state"] == "none") or (not remove and games.action(row) is None):
             self.status.setText("Дзеянне больш не патрэбнае або недаступнае.")
@@ -1568,13 +1522,7 @@ class Window(QMainWindow):
             return
         item = next(i for i in self.items if i["id"] == gid)
         e, row = item["entry"], item["row"]
-        if what in ebb_fonts.ACTIONS:
-            state = ebb_fonts.status(row)
-            q = state and state.confirmation(what)
-            if not q:
-                self.status.setText("Дзеянне са шрыфтамі недаступнае. Абнавіце спіс гульняў.")
-                return
-        elif what == "remove":
+        if what == "remove":
             q = f"Выдаліць пераклад {e['name']} і вярнуць арыгінальныя файлы гульні?"
         elif games.action(row) == "install" and e.get("replaces"):
             q = (f"{e['name']} {e['version']}: пераклад ставіцца замест мовы «{e['replaces']}» — "
@@ -1639,11 +1587,8 @@ class Window(QMainWindow):
 
             def done(_):
                 finish("ok")
-                if what in ebb_fonts.ACTIONS:
-                    done_names.append(f"{e['name']} · {event.title}")
-                else:
-                    done_names.append(f"{e['name']} — пераклад выдалены." if what == "remove" else
-                                      f"{e['name']} {e['version']}. У гульні выберыце мову «{e['language_name']}».")
+                done_names.append(f"{e['name']} — пераклад выдалены." if what == "remove" else
+                                  f"{e['name']} {e['version']}. У гульні выберыце мову «{e['language_name']}».")
                 next_job()
 
             def failed(text, busy):
@@ -1719,10 +1664,6 @@ def ping(q):
 def operation_event(row, what):
     e = row["entry"]
     build = str(row.get("buildid") or "")
-    if what in ebb_fonts.ACTIONS:
-        state = ebb_fonts.status(row)
-        return Event(row["id"], e["name"], what, old=state.installed, build=build,
-                     version=state.available if what == ebb_fonts.INSTALL else "")
     action = "remove" if what == "remove" else games.action(row) or "install"
     return Event(row["id"], e["name"], action, old=str((row.get("mark") or {}).get("version") or ""),
                  version="" if what == "remove" else e["version"], build=build,
@@ -1735,13 +1676,9 @@ def work_process(what: str, row: dict, q):
         def progress(stage, pct):
             q.put(("progress", (stage, pct)))
 
-        if what in ebb_fonts.ACTIONS:
-            ebb_fonts.apply(row, what, progress)
-            q.put(("done", {}))
-        else:
-            operation = {"install": games.install, "remove": games.remove}[what]
-            operation(row, lambda s: q.put(("log", s)), progress)
-            q.put(("done", {"state": row["state"], "mark": row["mark"]}))
+        operation = {"install": games.install, "remove": games.remove}[what]
+        operation(row, lambda s: q.put(("log", s)), progress)
+        q.put(("done", {"state": row["state"], "mark": row["mark"]}))
     except games.Busy as e:
         q.put(("busy", str(e)))
     except SystemExit as e:

@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.9.1",
+  "version": "0.9.3",
   "date": "2026-12-27",
-  "changes": "На панэлі Esoteric Ebb больш не паказваецца неактыўны блок шрыфтоў: плагін шрыфтоў адкліканы. Калі шрыфты ўжо стаяць, іх можна выдаліць.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.1",
+  "changes": "Спампоўка лаўнчара і перакладаў больш не ламаецца пры абрыве сувязі: працягваецца з таго ж месца. Пры абнаўленні лаўнчара відаць, колькі ўжо спампавана. Блок шрыфтоў Esoteric Ebb прыбраны.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.3",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.1/belloc-launcher_0.9.1.zip",
-   "sha256": "c576b854beb5f15312b2e87e4424db9631498cd3f55a4ce69e0e3f12ac0a4e7d",
-   "size": 111560922
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.3/belloc-launcher_0.9.3.zip",
+   "sha256": "2082e0e91a1058a1c5b5aabbd84eb5a1d0fa507596d89b25af8ae0cb0d2ca98c",
+   "size": 111556485
   }
  },
  "games": {

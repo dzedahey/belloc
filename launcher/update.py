@@ -167,7 +167,15 @@ def prepare(info: dict, root: str, catalog_src: str, log=print, check=selftest) 
     if "package" not in info:
         raise SystemExit("У каталогу няма пакета лаўнчара — толькі старонка рэліза.")
     log(f"Спампоўваю лаўнчар {version}…")
-    pkg = catalog.download(info, catalog.cache_dir())
+    size, last = info["package"]["size"], -1
+
+    def received(n):                        # 111 МБ ідуць хвілінамі — паказваем, што справа рухаецца
+        nonlocal last
+        step = min(100, n * 100 // size) // 10 * 10
+        if step != last and step < 100:
+            last = step
+            log(f"Спампоўваю лаўнчар {version}: {catalog._mb(n)} з {catalog._mb(size)} МБ ({step}%)")
+    pkg = catalog.download(info, catalog.cache_dir(), progress=received)
     final = os.path.join(root, app_dir(version))
     tmp = final + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
