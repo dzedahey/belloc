@@ -75,7 +75,8 @@ def build() -> str:
     from games import VERSION
     release.check_lock()                 # тыя ж залежнасці, што ў requirements-release.txt
     oodle.check()                        # лаўнчар нясе ўсе рухавікі, у тым ліку ooz.pyd
-    tools = retoc.bundle_args()
+    from belloc import twag_tools
+    tools = retoc.bundle_args() + twag_tools.bundle_args()
     work = os.path.join(ROOT, "local", "launcher")
     for d in ("dist", "stub"):
         shutil.rmtree(os.path.join(work, d), ignore_errors=True)
