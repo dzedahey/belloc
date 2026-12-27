@@ -53,7 +53,8 @@ def _parts(e: dict) -> list[str]:
 
 
 def fits(root: str, e: dict) -> bool:
-    """У It Takes Two exe ляжыць на тры ўзроўні глыбей за корань гульні."""
+    """Папка гульні падыходзіць: ёсць <праект>/Content/Paks з probe.mod
+    і exe гульні ў <праект>/Binaries/Win64/."""
     try:
         parts = _parts(e)
         return (os.path.isdir(_under(root, *parts[:3]))

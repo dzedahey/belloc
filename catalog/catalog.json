@@ -1075,7 +1075,7 @@
    },
    "engine": "external-pak",
    "payload_schema": 1,
-   "version": "0.9.0",
+   "version": "0.1.0",
    "date": "2026-12-18",
    "added": "2026-12-25",
    "changes": "Першы выпуск. Перакладзены тэкст і 10 тэкстур.",

@@ -99,8 +99,10 @@ id гульні + хэш адраса, старая вокладка гульн�
 2. У `catalog/catalog.json` пазначце `package.url`, памер ZIP у байтах (`package.size`)
    і `package.sha256`. У `probe.mod` запішыце дакладны шлях у ZIP і ў гульні
    `<праект>/Content/Paks/~mods/<імя>.pak`, у `probe.sha256` — SHA-256 самога файла.
-   Лаўнчар шукае `exe` у `<праект>/Binaries/Win64/`. Пры абнаўленні змяніце
-   `version`, `date` і `changes`, захавайце першую дату `added`.
+   Лаўнчар шукае `exe` у `<праект>/Binaries/Win64/`. `version` — нумар рэліза аўтара
+   без `v` (рэліз `v0.1.0` → `0.1.0`), правіла пра 0.9.0 для першага нейраперакладу
+   тут не дзейнічае. Пры абнаўленні змяніце `version`, `date` і `changes`, захавайце
+   першую дату `added`.
 3. Падпішыце каталог праз `python -X utf8 -m belloc catalog-sign` і праверце
    `python launcher/app.py --catalog catalog/catalog.json`. Абнаўленні ў гульцоў
    пачнуцца толькі пасля публікацыі падпісанага каталога з навейшай версіяй.
