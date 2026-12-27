@@ -98,6 +98,7 @@ class FontsTest(unittest.TestCase):
 
     def test_only_supported_game_and_signed_release_format(self):
         self.assertIsNone(fonts.status({**self.row, "id": "other"}))
+        self.assertIsNone(fonts.status({**self.row, "entry": {}}))
         with patch.object(fonts, "WINDOWS", False):
             self.assertIsNone(fonts.status(self.row))
         for bad in (None, {}, "1", offer("../1"), offer("1" * 100)):

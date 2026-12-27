@@ -92,11 +92,11 @@ class AppTest(Fixture):
             w.load()
             self.assertTrue(wait(lambda: w.refresh_btn.isEnabled()))
             w.select(fonts.GAME)
-            self.assertFalse(p.fonts.isHidden())
-            self.assertFalse(p.fonts.install.isEnabled())
+            self.assertTrue(p.fonts.isHidden())                  # пакета ў каталогу няма
             row = p.item["row"]
             row["entry"]["fonts"] = offer("1.2.2")
             p.update_buttons()
+            self.assertFalse(p.fonts.isHidden())
             self.assertTrue(p.fonts.install.isEnabled())
             with patch.object(w, "start_process") as start:
                 w.update_all()
