@@ -14,8 +14,13 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core"))
 
 from belloc import engines, tables  # noqa: E402
+from belloc.install import target  # noqa: E402
 
 engine = engines.get("seven-days-csv")
+
+
+class Interrupted(BaseException):
+    """Спыненне працэсу без апрацоўкі памылкі запісу."""
 
 
 def sample(first="First", eol="\r\n", bom=True, extra=None):
@@ -148,14 +153,95 @@ class SevenDays(unittest.TestCase):
             self.apply()
         self.assertEqual(self.snapshot(), {self.path.name: sample("Patched")})
 
-    def test_keep_backup_when_file_is_missing(self):
+    def test_steam_changes_file_during_readback(self):
+        read = engine._read
+        calls = 0
+
+        def change(raw):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                self.path.write_bytes(sample("Updated"))
+            return read(raw)
+
+        with patch.object(engine, "_read", change), self.assertRaises(SystemExit):
+            self.apply()
+        self.assertEqual(self.snapshot(), {self.path.name: sample("Updated")})
+
+    def test_damaged_table(self):
+        for data in (None, b"", bytes(1024)):
+            for reinstall in (False, True):
+                with self.subTest(damage=None if data is None else len(data), reinstall=reinstall):
+                    self.apply()
+                    if data is None:
+                        self.path.unlink()
+                    else:
+                        self.path.write_bytes(data)
+                    if reinstall:
+                        self.apply()
+                        self.assertTrue(engine.installed(self.game, {}))
+                        self.assertEqual(self.orig.read_bytes(), sample())
+                    self.restore()
+                    self.assertEqual(self.snapshot(), {self.path.name: sample()})
+
+    def test_invalid_table_keeps_backup(self):
         self.apply()
-        self.path.unlink()
+        self.path.write_bytes(b"Key,english,NoTranslate\ntruncated")
         before = self.snapshot()
         for op in (self.apply, self.restore):
             with self.assertRaises(SystemExit):
                 op()
             self.assertEqual(self.snapshot(), before)
+
+    def test_invalid_mark_and_missing_backup(self):
+        self.apply()
+        mark = self.mark.read_bytes()
+        for invalid in (b"bad", b"\n".join([mark] * 3), None):
+            self.mark.write_bytes(invalid or mark)
+            if invalid is None:
+                self.orig.unlink()
+            before = self.snapshot()
+            self.assertFalse(engine.installed(self.game, {}))
+            for op in (self.apply, self.restore):
+                with self.assertRaises(SystemExit):
+                    op()
+                self.assertEqual(self.snapshot(), before)
+
+    def test_interrupted_install_and_reinstall(self):
+        replace = os.replace
+        for reinstall in (False, True):
+            for retry in (False, True):
+                # Перад і пасля падмены CSV, у тым ліку пакуль .bel мае два адбіткі.
+                for step in range(1, 7):
+                    self.p["strings"]["strings"]["b"] = "Другі"
+                    if reinstall:
+                        self.apply()
+                        self.p["strings"]["strings"]["b"] = "Новы"
+                    calls = 0
+
+                    def stop(src, dst):
+                        nonlocal calls
+                        replace(src, dst)
+                        calls += 1
+                        if calls == step:
+                            raise Interrupted
+
+                    try:
+                        with patch.object(os, "replace", stop):
+                            self.apply()
+                    except Interrupted:
+                        pass
+                    else:
+                        self.restore()
+                        break
+                    with self.subTest(reinstall=reinstall, retry=retry, step=step):
+                        if retry:
+                            self.apply()
+                            self.assertTrue(engine.installed(self.game, {}))
+                            self.assertEqual(self.orig.read_bytes(), sample())
+                        self.restore()
+                        self.assertEqual(self.snapshot(), {self.path.name: sample()})
+                self.assertGreaterEqual(calls, 3)
 
     def test_protect_columns_and_no_final_newline(self):
         self.path.write_bytes(sample().rstrip(b"\r\n"))
@@ -174,26 +260,52 @@ class SevenDays(unittest.TestCase):
             if reinstall:
                 self.apply()
                 self.p["strings"]["strings"]["b"] = "Новы"
-            before = self.snapshot()
             for fail in (self.path, self.mark):
+                before = self.snapshot()
+
                 def locked(src, dst):
-                    if dst == fail:
+                    if Path(dst) == fail:
                         raise PermissionError("locked")
                     replace(src, dst)
-                with patch.object(os, "replace", locked), self.assertRaises(SystemExit):
-                    self.apply()
-                self.assertEqual(self.snapshot(), before)
+                with patch.object(target, "RETRIES", 1), patch.object(os, "replace", locked):
+                    with self.assertRaises(SystemExit):
+                        self.apply()
+                if reinstall and fail == self.path:
+                    self.assertTrue(engine.installed(self.game, {}))
+                    self.assertEqual(self.path.read_bytes(), before[self.path.name])
+                    self.assertEqual(self.orig.read_bytes(), sample())
+                else:
+                    self.assertEqual(self.snapshot(), before)
+        self.restore()
+        self.assertEqual(self.snapshot(), {self.path.name: sample()})
 
     def test_restore_failure(self):
         self.apply()
         before = self.snapshot()
-        unlink = Path.unlink
+        replace = os.replace
 
-        def locked(path, *args, **kwargs):
-            if path == self.mark:
+        def locked(src, dst):
+            if Path(dst) == self.path:
                 raise PermissionError("locked")
-            return unlink(path, *args, **kwargs)
+            return replace(src, dst)
 
-        with patch.object(Path, "unlink", locked), self.assertRaises(SystemExit):
+        with patch.object(target, "RETRIES", 1), patch.object(os, "replace", locked), self.assertRaises(SystemExit):
             self.restore()
         self.assertEqual(self.snapshot(), before)
+
+    def test_interrupted_cleanup(self):
+        self.apply()
+        remove = os.remove
+
+        def locked(path):
+            if Path(path) == self.mark:
+                raise PermissionError("locked")
+            return remove(path)
+
+        with patch.object(target, "RETRIES", 1), patch.object(os, "remove", locked), self.assertRaises(SystemExit):
+            self.restore()
+        self.assertEqual(self.path.read_bytes(), sample())
+        self.assertFalse(self.orig.exists())
+        self.assertTrue(self.mark.exists())
+        self.restore()
+        self.assertEqual(self.snapshot(), {self.path.name: sample()})

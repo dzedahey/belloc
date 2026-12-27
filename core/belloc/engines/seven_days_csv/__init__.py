@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import codecs
 import csv
-import hashlib
 import io
 import json
 import os
@@ -17,7 +16,7 @@ from pathlib import Path
 
 from ... import tables
 from ...install.paths import inside
-from ...install.target import Target
+from ...install.target import TMP, Target, write_to
 
 NAME = "seven-days-csv"
 SECTION = "seven_days_csv"
@@ -37,19 +36,27 @@ def _target(root):
     if not path.parent.resolve().is_relative_to(Path(root).resolve()):
         raise SystemExit("7 Days to Die: папка з тэкстам па-за гульнёй.")
     t = Target(str(path))
-    for f in (t.path, t.orig, t.mark):
+    for f in (t.path, t.orig, t.mark, t.tmp, t.orig + TMP, t.mark + TMP, t.orig + ".tmp"):
         if os.path.islink(f) or (os.path.exists(f) and not os.path.isfile(f)):
             raise SystemExit("7 Days to Die: нечаканы тып файла ў Data/Config.")
+        if f.endswith(TMP) and os.path.exists(f) and os.stat(f).st_nlink > 1:
+            raise SystemExit("7 Days to Die: часовы файл мае іншыя спасылкі.")
     return t
 
 
 def _check_pair(t):
     """Асобны стары .orig без меткі можа належаць іншай праграме."""
     orig, mark = Path(t.orig), Path(t.mark)
-    if mark.exists() != orig.exists():
-        raise ValueError("няпоўная пара .orig і .bel. Праверце рэзервовую копію")
-    if mark.exists() and not re.fullmatch("[0-9a-f]{64}", mark.read_text(encoding="ascii").strip()):
+    if not mark.exists():
+        if orig.exists():
+            raise ValueError("знойдзена .orig без меткі .bel. Праверце рэзервовую копію")
+        return
+    # Target пакідае пустую метку перад першай копіяй, а падчас замены — два адбіткі.
+    text = mark.read_text(encoding="ascii")
+    if not re.fullmatch(r"(?:[0-9a-f]{64}(?:\n[0-9a-f]{64})?\n?)?", text):
         raise ValueError("няправільная метка .bel")
+    if not orig.exists() and (t.ours() or t.damaged()):
+        raise ValueError("няма арыгінала .orig для аднаўлення")
 
 
 def _read(raw):
@@ -133,57 +140,46 @@ def _snapshot(t):
     return result
 
 
-def _commit(t, before, changes, expected=None):
-    """Запіс адной табліцы і яе службовых файлаў з адкатам пры памылцы."""
-    undo = []
-    with tempfile.TemporaryDirectory(dir=next(iter(changes)).parent, prefix=".belloc-") as tmp:
-        for dest, data in changes.items():
-            if data is not None:
-                staged = Path(tmp, dest.name)
-                staged.write_bytes(data)
-                if staged.read_bytes() != data:
-                    raise ValueError("не супала кантрольнае чытанне " + dest.name)
-        if expected is not None:
-            staged = Path(tmp, FILE[-1])
-            if _read(staged.read_bytes())[0] != expected:
-                raise ValueError("не супала кантрольнае чытанне CSV")
-        if _snapshot(t) != before:
-            raise ValueError("файлы змяніліся падчас падрыхтоўкі. Паўтарыце аперацыю")
-        try:
-            for dest, data in changes.items():
-                old = Path(tmp, "old-" + dest.name)
-                if dest.exists():
-                    old.write_bytes(dest.read_bytes())
-                if data is None:
-                    dest.unlink(missing_ok=True)
-                else:
-                    os.replace(Path(tmp, dest.name), dest)
-                undo.append((dest, old))
-        except OSError:
-            for dest, old in reversed(undo):
-                if old.exists():
-                    os.replace(old, dest)
-                else:
-                    dest.unlink(missing_ok=True)
-            raise
+def _unchanged(t, before):
+    if _snapshot(t) != before:
+        raise ValueError("файлы змяніліся падчас падрыхтоўкі. Паўтарыце аперацыю")
 
 
 def apply(game_dir, p, out=None, log=print):
     try:
         t = _target(game_dir)
         dest = _target(out) if out else t
-        before = _snapshot(dest)
+        before = _snapshot(t)
+        preview = _snapshot(dest) if out else None
         _check_pair(t)
         if out and Path(dest.path).resolve() == Path(t.path).resolve():
             raise ValueError("папка для праверкі супадае з гульнёй")
         raw = Path(t.source()).read_bytes()
         result, expected, stats = _render(raw, p)
-        file = Path(dest.path)
-        file.parent.mkdir(parents=True, exist_ok=True)
-        changes = {file: result}
-        if not out:
-            changes = {Path(t.orig): raw, file: result, Path(t.mark): hashlib.sha256(result).hexdigest().encode("ascii")}
-        _commit(dest, before, changes, expected)
+        _unchanged(t, before)
+
+        def write(base, tmp):
+            # Да выкліку write ядро ўжо магло стварыць .orig і .bel.
+            current = _snapshot(t)
+            if current.get(Path(t.path)) != before.get(Path(t.path)) or Path(base).read_bytes() != raw:
+                raise ValueError("змянілася зыходная табліца. Паўтарыце аперацыю")
+            staged = Path(tmp)
+            staged.write_bytes(result)
+            data = staged.read_bytes()
+            if data != result or _read(data)[0] != expected:
+                raise ValueError("не супала кантрольнае чытанне CSV")
+            _unchanged(t, current)
+
+        if out:
+            folder = Path(dest.path).parent
+            folder.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=folder, prefix=".belloc-") as tmp:
+                staged = Path(tmp, FILE[-1])
+                write(t.source(), staged)
+                _unchanged(dest, preview)
+                os.replace(staged, dest.path)
+        else:
+            write_to(t, None, write)
         log(f"7 Days to Die: заменена {stats['strings']}, прапушчана {stats['stale']}.")
         return stats
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
@@ -193,7 +189,8 @@ def apply(game_dir, p, out=None, log=print):
 def installed(game_dir, p):
     try:
         t = _target(game_dir)
-        return os.path.isfile(t.orig) and t.ours()
+        _check_pair(t)
+        return t.has_backup() and t.ours()
     except (OSError, ValueError):
         return False
 
@@ -203,16 +200,12 @@ def restore(game_dir, p, log=print):
         t = _target(game_dir)
         before = _snapshot(t)
         _check_pair(t)
-        changes = {}
-        if Path(t.orig).exists() and not Path(t.path).exists():
-            raise ValueError("файл знік, рэзервовая копія захаваная")
-        if t.installed():
-            raw = Path(t.orig).read_bytes()
-            _read(raw)
-            changes[Path(t.path)] = raw
-        if os.path.exists(t.orig) or os.path.exists(t.mark):
-            changes.update({Path(t.mark): None, Path(t.orig): None})
-            _commit(t, before, changes)
-        log("7 Days to Die: пераклад выдалены.")
+        if not os.path.exists(t.mark):
+            log("7 Days to Die: пераклад не ўсталяваны.")
+            return
+        # Не адкідаць копію, калі замест абнаўлення Steam застаўся абрэзаны CSV.
+        _read(Path(t.source()).read_bytes())
+        _unchanged(t, before)
+        log(f"7 Days to Die: {t.restore()}.")
     except (OSError, ValueError, csv.Error) as exc:
         raise SystemExit(f"7 Days to Die: {exc}. {VERIFY}") from exc
