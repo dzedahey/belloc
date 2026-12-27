@@ -5,7 +5,7 @@
  "source_lang": "en",
  "hint_lang": "ru",
  "extra_hints": ["uk"],
- "credits": "GPT 6.3 Astra Max\nНейрапераклад. Чалавек яшчэ не вычытаў увесь тэкст.",
+ "credits": "GPT 6.3 Astra Max\nНейрапераклад. Чалавек яшчэ не вычытаў увесь тэкст.\nКіраўнік праекта: Аляксей Гулеў.",
  "unity": {
   "data_dir": "How to Fish/How to Fish_Data",
   "bundles": "How to Fish/How to Fish_Data/StreamingAssets/aa/StandaloneWindows64",
