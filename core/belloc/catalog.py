@@ -63,6 +63,8 @@ import json
 import os
 import re
 import shutil
+import socket
+import ssl
 import tempfile
 import time
 import urllib.error
@@ -363,12 +365,14 @@ def _mb(n: int) -> str:
 
 
 def _transient(e: BaseException) -> bool:
-    """Ці варта паўтарыць спробу: абрыў, тайм-аўт, збой сервера — так; 404 і чужое перанакіраванне — не."""
+    """Ці варта паўтарыць спробу: абрыў, тайм-аўт, збой сервера — так; 404, чужое перанакіраванне
+    і памылкі дыска (няма месца, файл заняты) — не: паўтор іх не выправіць."""
     if isinstance(e, urllib.error.HTTPError):
         return e.code >= 500 or e.code == 429
     if isinstance(e, urllib.error.URLError):
         return isinstance(e.reason, OSError)
-    return isinstance(e, (OSError, http.client.HTTPException))
+    return isinstance(e, (ConnectionError, TimeoutError, socket.gaierror, ssl.SSLError,
+                          http.client.HTTPException))
 
 
 def _open_from(src: str, timeout: float, mod: bool, start: int):
@@ -408,16 +412,16 @@ def _fetch(src: str, part: str, limit: int, timeout: float, progress=None, *, mo
         got = 0
     fails = 0
     total = None
+    best = got                                      # куды ўжо даходзілі: праграс — толькі далей за гэта
     with open(part, "r+b" if got else "wb") as f:
         while True:
-            before = got
             try:
                 stream, at, length = _open_from(src, timeout, mod, got)
                 with stream:
                     if at != got:                   # Range не прыняты — нанова
                         f.seek(0)
                         f.truncate()
-                        got = before = 0
+                        got = 0
                     f.seek(got)
                     f.truncate()
                     if length is not None:
@@ -444,7 +448,9 @@ def _fetch(src: str, part: str, limit: int, timeout: float, progress=None, *, mo
                 if not _transient(e):
                     raise
                 error = f"{e}"
-            fails = 0 if got > before else fails + 1
+            # Сервер без Range, які кожны раз абрывае на адным месцы, — не праграс: інакш бясконца.
+            fails = 0 if got > best else fails + 1
+            best = max(best, got)
             if fails >= RETRIES:
                 left = f" (спампавана {_mb(got)} з {_mb(total)} МБ)" if total else ""
                 raise ConnectionError(f"{error}{left}")
@@ -478,8 +484,12 @@ def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str
         try:
             got = _fetch(pkg["url"], part, limit, timeout, progress, mod=mod)
         except (ValueError, OSError, http.client.HTTPException) as e:
-            raise SystemExit(f"Пакет не спампаваны: {e}. Праверце сувязь (або VPN) і паспрабуйце "
-                             "яшчэ раз — спампоўка працягнецца з таго ж месца.")
+            if _transient(e):                       # у т. л. ConnectionError з _fetch: спробы скончыліся
+                raise SystemExit(f"Пакет не спампаваны: {e}. Праверце сувязь (або VPN) і паспрабуйце "
+                                 "яшчэ раз — спампоўка працягнецца з таго ж месца.")
+            if isinstance(e, (ValueError, urllib.error.URLError)):
+                raise SystemExit(f"Пакет не спампаваны: {e}")
+            raise SystemExit(f"Пакет не запісаны ў {cache}: {e}. Праверце, ці ёсць месца на дыску.")
         if (not mod or got == limit) and sha256(part) == want:
             os.replace(part, dst)
             return dst
@@ -620,9 +630,6 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
         e["added"] = added
     # Для лаўнчара, які выйшаў раней за гэтыя версіі перакладу.
     if old:
-        # Шрыфты выходзяць асобна ад перакладу і маюць сваю версію.
-        if "fonts" in old:
-            e["fonts"] = old["fonts"]
         past = [{k: old.get(k) for k in ("version", "date", "changes")}, *old.get("history", [])]
         e["history"] = [r for r in past if r.get("version") != version][:50]
     cat["games"][loc.id] = e

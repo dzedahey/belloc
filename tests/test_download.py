@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import unittest
 import urllib.error
+from unittest.mock import patch
 
 from belloc import catalog
 
@@ -24,7 +25,8 @@ class Response(io.BytesIO):
 
 class Server:
     """Адказвае паводле Range; plan — спіс на кожны запыт: None (як трэба), лік (абарваць
-    пасля стольких байтаў), "norange" (Range ігнараваць), выключэнне (кінуць)."""
+    пасля стольких байтаў), "norange" (Range ігнараваць), "norange_cut" (ігнараваць Range
+    і абарваць пасля 4000 байтаў), выключэнне (кінуць)."""
     def __init__(self, data: bytes, plan=()):
         self.data, self.plan, self.ranges = data, list(plan), []
 
@@ -34,6 +36,8 @@ class Server:
         step = self.plan.pop(0) if self.plan else None
         if isinstance(step, BaseException):
             raise step
+        if step == "norange_cut":
+            step, rng = 4000, None
         start = int(rng[6:-1]) if rng and step != "norange" else 0
         if start >= len(self.data) and start:
             raise urllib.error.HTTPError(req.full_url, 416, "Range Not Satisfiable", {}, None)
@@ -110,6 +114,42 @@ class DownloadTest(unittest.TestCase):
         server = self.serve()
         catalog.download(self.entry(), self.cache)
         self.assertEqual(server.ranges, [f"bytes={len(DATA) + 10}-", None])
+
+    def test_range_ignored_and_cut_every_time_gives_up(self):
+        """Сервер без Range абрывае кожны адказ на адным месцы: гэта не праграс — не бясконца."""
+        server = self.serve(4000, *["norange_cut"] * 20)
+        with self.assertRaises(SystemExit) as cm:
+            catalog.download(self.entry(), self.cache)
+        self.assertIn("Праверце сувязь", str(cm.exception))
+        self.assertEqual(len(server.ranges), 1 + catalog.RETRIES)
+
+    def test_disk_error_is_not_retried(self):
+        server = self.serve()
+        real_open = open
+
+        class Full:
+            def __init__(self, f):
+                self.f = f
+
+            def __getattr__(self, name):
+                return getattr(self.f, name)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.f.close()
+
+            def write(self, data):
+                raise OSError(28, "No space left on device")
+
+        def fake_open(path, mode="r", *args, **kw):
+            f = real_open(path, mode, *args, **kw)
+            return Full(f) if str(path).endswith(".part") else f
+        with patch.object(catalog, "open", fake_open, create=True), self.assertRaises(SystemExit) as cm:
+            catalog.download(self.entry(), self.cache)
+        self.assertIn("месца на дыску", str(cm.exception))
+        self.assertEqual(len(server.ranges), 1)
 
     def test_not_found_is_not_retried(self):
         server = self.serve(urllib.error.HTTPError(URL, 404, "Not Found", {}, None))
