@@ -1290,6 +1290,8 @@ class Window(QMainWindow):
             return cat, games.scan(cat, self.apps), store_ok
 
         def failed(text, busy):
+            if self.closing:
+                return
             self.refresh_btn.setEnabled(True)
             self.status.setText("Каталог недаступны")
             event = Event("belloc.catalog", "Каталог перакладаў", "catalog", stage="Загрузка")
@@ -1389,6 +1391,8 @@ class Window(QMainWindow):
 
     # ------------------------------------------------------------ спіс
     def show_games(self, result):
+        if self.closing:  # leave яшчэ апрацоўвае падзеі Qt, але пачынаць усталёўку ўжо нельга
+            return
         cat, rows, store_ok = result
         self.cat = cat
         if any(group[0].action == "catalog" and group[0].result == "error" for group in self.journal.groups()):

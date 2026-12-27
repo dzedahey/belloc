@@ -640,6 +640,21 @@ class AppTest(Fixture):
                 run.assert_not_called()
                 w4.close()
 
+    def test_catalog_result_after_close(self):
+        """Падчас выхаду leave яшчэ апрацоўвае сігналы фонавай загрузкі каталога."""
+        w = self.w
+        w.auto_update.click()
+        row = dict(w.tiles[0].item["row"], state="installed", mark={"version": "0.9"})
+        with patch.object(w, "start") as start:
+            w.load()
+        _, done, failed = start.call_args.args
+        self.assertTrue(w.close())
+        with patch.object(w, "run_queue") as run, patch.object(w, "show_error") as error:
+            done((w.cat, [row], True))
+            failed("Каталог недаступны", False)
+            run.assert_not_called()
+            error.assert_not_called()
+
     def test_auto_update_wiped_and_missing(self):
         w = self.w
         row = dict(w.tiles[0].item["row"], state="wiped", mark={"version": "1.0"})
