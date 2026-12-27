@@ -1058,15 +1058,7 @@
      "date": "2026-12-27",
      "changes": "Толькі для галінкі localization у Steam. Беларуская мова дадаецца асобна. Перакладзены ўсе 81 846 непустых радкоў."
     }
-   ],
-   "fonts": {
-    "version": "1.2.2",
-    "package": {
-     "url": "https://github.com/stopthatnoise/belloc/releases/download/esoteric-ebb-fonts-v1.2.2/esoteric-ebb-fonts-v1.2.2.zip",
-     "size": 40880714,
-     "sha256": "aa593602e9066a112720e5384dac8c92e30858faf4fc1bf54344d3392b54b71e"
-    }
-   }
+   ]
   },
   "expedition-33": {
    "name": "Clair Obscur: Expedition 33",
