@@ -99,14 +99,15 @@ def installed_version(folder):
 def status(row: dict | None) -> Status | None:
     if not WINDOWS or not row or row["id"] != GAME:
         return None
+    info = offer(row["entry"])
     try:
         folder = target(Path(row["dir"]), PLUGIN)
         installed = installed_version(folder) if folder.exists() else ""
     except (SystemExit, OSError) as exc:
-        return Status(problem=str(exc))
-    info = offer(row["entry"])
+        return Status(problem=str(exc)) if info else None
+    # Без пакета ў каталогу блок шрыфтоў бачны толькі для выдалення ўжо ўсталяванага.
     if not info and not installed:
-        return Status(problem="Пакет шрыфтоў пакуль недаступны ў каталогу.")
+        return None
     return Status(installed, info["version"] if info else "")
 
 
