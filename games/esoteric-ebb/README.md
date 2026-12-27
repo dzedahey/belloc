@@ -31,8 +31,8 @@
 ## Як усталяваць пераклад
 
 - У [лаўнчары belloc](https://github.com/stopthatnoise/belloc/releases/latest) версіі 0.8.2 або навейшай выберыце **Esoteric Ebb → Усталяваць**.
-- Для Windows ёсць і асобны ўсталёўшчык. На старонцы выпуску **[0.9.0](https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.0)**
-  спампуйце `EsotericEbb_BE_0.9.0.zip`, распакуйце архіў,
+- Для Windows ёсць і асобны ўсталёўшчык. На старонцы выпуску **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.1)**
+  спампуйце `EsotericEbb_BE_0.9.1.zip`, распакуйце архіў,
   запусціце ўсталёўшчык і выберыце «1 — усталяваць».
 
 Запусціце гульню і выберыце **Settings → Language → Беларуская**.
