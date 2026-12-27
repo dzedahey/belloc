@@ -37,7 +37,8 @@ dotnet build games/esoteric-ebb/fonts/BelarusianFonts/BelarusianFonts.csproj -c 
 | Jost | `Jost-Regular.ttf`, `Jost-Bold.ttf`, `Jost-Italic.ttf`, `Jost-BoldItalic.ttf` |
 | Literata | `Literata-Regular.ttf`, `Literata-Bold.ttf`, `Literata-Italic.ttf`, `Literata-BoldItalic.ttf` |
 
-У рэпазіторыі захоўваецца толькі код плагіна. Дзякуй аўтарам BepInEx,
+У рэпазіторыі захоўваецца толькі код плагіна. Ён распаўсюджваецца па ліцэнзіі
+GPL-3.0-or-later, як і інструменты belloc ([LICENSE](../../../../LICENSE)). Дзякуй аўтарам BepInEx,
 Il2CppInterop, Jost і Literata. Загрузчык, бібліятэкі і шрыфты маюць свае ліцэнзіі.
 
 ## Праверка і адключэнне
