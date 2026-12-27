@@ -17,8 +17,10 @@
 
 **[Спампаваць лаўнчар → Releases](https://github.com/stopthatnoise/belloc/releases/latest)**
 
-Прасцей за ўсё праз лаўнчар. Ён сам знойдзе гульні з перакладам у Steam і Epic Games Store на Windows, паставіць і
-абновіць яго. Або асобны ўсталёўшчык гульні — па спасылцы ў табліцы.
+Лаўнчар знаходзіць гульні ў Steam, а на Windows таксама ў Epic Games Store,
+і прапануе ўсталяваць пераклады. З версіі 0.9.0
+пераклады абнаўляюцца ўручную, пакуль вы не ўключыце «Аўтаабнаўленне перакладаў»
+на ўкладцы «Абнаўленні». Асобныя ўсталёўшчыкі гульняў — па спасылках у табліцы.
 
 | гульня | пераклад |
 |---|---|
@@ -37,6 +39,8 @@
 | Control | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/control-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | FBC: Firebreak | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/fbc-firebreak-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | Drunken Goddess Reflux | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9.1)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
+| Zero Parades | **[0.9.0](https://github.com/stopthatnoise/belloc/releases/tag/zero-parades-v0.9.0)** — Нейрапераклад: мадэль DeepSeek 4.1-Flash пад кіраўніцтвам Арцёма Кузняцова (чалавекам цалкам не вычытаны). У гульні правераны выбарачна |
+| Esoteric Ebb | **[0.9.0](https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.0)** — толькі для галінкі [`localization` у Steam](games/esoteric-ebb/README.md#як-падрыхтаваць-гульню). Лаўнчар 0.8.2 або навейшы ці асобны ўсталёўшчык |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна
@@ -58,10 +62,11 @@ local/           (не ў git) тэксты і файлы вашай копіі 
 
 ## Як гэта працуе
 
-Пераклад гульні ідзе ў шэсць крокаў. Механічную працу робяць каманды `belloc`,
+[Шлях лакалізацыі](docs/new-game.md) пачынаецца з ацэнкі гульні на этапе 0
+і завяршаецца рэлізам на этапе 8. Механічную працу робяць каманды `belloc`,
 перакладае моўная мадэль, а чалавек кіруе і правярае.
 
-![Шэсць крокаў: 1 — дастаём тэкст з гульні, 2 — дамаўляемся пра назвы і тон, 3 — перакладаем, 4 — правяраем, 5 — глядзім у гульні, 6 — аддаём гульцам](docs/img/how-it-works.png)
+![0 — ацэнка гульні, 1 — канфіг, 2 — тэкст і табліцы, 3 — стыль і гласарый, 4 — пераклад пачкамі, 5 — праверкі, 6 — рэдактура, 7 — праверка ў гульні, 8 — рэліз](docs/img/how-it-works.png)
 
 **Тэкст гульні застаецца ў вас.** Англійскі арыгінал і рускі пераклад гульні
 ляжаць толькі на вашым камп'ютары, у `local/`. У git трапляе толькі наша: для
@@ -102,19 +107,22 @@ flowchart TD
         w["🤖 агляды<br/>і падказкі"]
     end
 
-    m2{{"📥 Збіраем гатовае<br/>→ вычытка"}}
+    m2{{"📥 Збіраем гатовае ў табліцы"}}
+    checks["5. Праверкі"]
+    editing["6. Рэдактура"]
 
     g0 --> t & d1 & d2 & d3
     t & d1 & d2 & d3 --> m1
     m1 --> i & l & w
     i & l & w --> m2
+    m2 --> checks --> editing
 
     classDef rules fill:#e8f4ea,stroke:#2e7d32,color:#222
     classDef agent fill:#e8eefc,stroke:#3557b7,color:#222
     classDef gate fill:#fff4d6,stroke:#b7860b,color:#222
-    class g0 rules
+    class g0,editing rules
     class t,d1,d2,d3,i,l,w agent
-    class m1,m2 gate
+    class m1,m2,checks gate
 ```
 
 - **Агент** перакладае толькі сваю пачку. Новую назву, якой няма ў гласарыі,
@@ -125,6 +133,15 @@ flowchart TD
 
 Каманды — `batch export` перад хваляй і `batch apply` пасля; заданне агенту —
 [docs/agent-brief.md](docs/agent-brief.md).
+
+### Этап 6. Рэдактура гатовага перакладу
+
+Калі перакладзена гульня або вялікая самастойная частка, вяртаемся да першых
+пачак з улікам пазнейшых адкрыццяў. Каманда `belloc lint <гульня> --compare-glossary`
+пакажа, якія формы хаваліся за выключэннямі гласарыя. Потым звяраем сам
+гласарый па тэмах, правяраем ужыванне тэрмінаў па ўсёй гульні і вычытваем сцэны.
+Парадак працы і шаблон стану ёсць у [даведніку па рэдактуры](docs/editing.md).
+Для агента ёсць [асобнае заданне рэдактару](docs/editor-brief.md).
 
 ### Як працуе лінтэр
 
@@ -214,10 +231,16 @@ python -m venv .venv
 Далей адкрыйце ў гэтай папцы Claude Code — ён сам прачытае правілы з
 [AGENTS.md](AGENTS.md). Скажыце, што рабіць: «перакладзі пачку `<пачка>` гульні
 `<гульня>` па docs/agent-brief.md» або «давай перакладзём новую гульню па
-docs/new-game.md». Потым:
+docs/new-game.md». Для [рэдактуры гатовага перакладу](docs/editing.md)
+ёсць асобнае заданне ў [docs/editor-brief.md](docs/editor-brief.md).
+
+Калі каардынатар перанясе пераклад у агульныя табліцы, запусціце
+[праверкі](docs/new-game.md#5-праверкі). Пасля [рэдактуры](docs/new-game.md#6-рэдактура-гатовых-табліц)
+праверце пераклад [у гульні](docs/new-game.md#7-у-гульню).
 
 ```bash
 .venv/Scripts/python -X utf8 -m belloc lint silver-pines   # → local/silver-pines/build/lint_report.md
+.venv/Scripts/python -X utf8 -m belloc lint silver-pines --compare-glossary  # для рэдактуры
 .venv/Scripts/python -X utf8 -m belloc patch silver-pines  # у гульню; --restore вяртае арыгінал
 ```
 
