@@ -511,6 +511,9 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
         e["added"] = added
     # Для лаўнчара, які выйшаў раней за гэтыя версіі перакладу.
     if old:
+        # Шрыфты выходзяць асобна ад перакладу і маюць сваю версію.
+        if "fonts" in old:
+            e["fonts"] = old["fonts"]
         past = [{k: old.get(k) for k in ("version", "date", "changes")}, *old.get("history", [])]
         e["history"] = [r for r in past if r.get("version") != version][:50]
     cat["games"][loc.id] = e

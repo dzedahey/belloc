@@ -394,6 +394,14 @@ class LauncherTest(Fixture):
             self.write_catalog({**self.entry(), "added": bad})
             self.assertIsNone(catalog.fetch(self.cat)["games"]["demo"]["added"])
 
+    def test_publish_keeps_fonts(self):
+        info = {"version": "2.0"}
+        self.write_catalog({**self.entry(), "fonts": info})
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "key_path", return_value=KEY), \
+                patch.object(catalog, "steam_header", return_value=None):
+            catalog.publish(self.loc, self.cat)
+        self.assertEqual(self.entry()["fonts"], info)
+
     def test_own_cover(self):
         """release.cover — для гульні, якой няма ў Steam; чужы адрас спыняе выпуск."""
         self.loc.raw["release"]["version"] = "0.9.0"
