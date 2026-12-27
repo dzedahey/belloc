@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>EsotericEbb.BelarusianFonts</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Reference Include="$(Loader)/core/BepInEx.Core.dll;$(Loader)/core/BepInEx.Unity.IL2CPP.dll;$(Loader)/core/Il2CppInterop.Runtime.dll;$(Loader)/core/Il2CppInterop.Common.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(Loader)/interop/UnityEngine.CoreModule.dll;$(Loader)/interop/UnityEngine.UI.dll;$(Loader)/interop/UnityEngine.UIModule.dll;$(Loader)/interop/UnityEngine.TextRenderingModule.dll;$(Loader)/interop/UnityEngine.TextCoreFontEngineModule.dll;$(Loader)/interop/UnityEngine.TextCoreTextEngineModule.dll;$(Loader)/interop/Unity.TextMeshPro.dll;$(Loader)/interop/Assembly-CSharp.dll;$(Loader)/interop/Il2Cppmscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

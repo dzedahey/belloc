@@ -216,7 +216,7 @@ Sheet_PreBuilt,1dba121d9986ed43,Гатовыя варыянты,
 Menu_Button_Return,6b0143d03864993f,Назад,
 Sheet_Proficiencies,eb9590fc8c00de50,Спрактыкаванасць,
 Menu_Button_Randomize,1f7483c8a10473d3,Выпадкова,
-Menu_DeepStorage,86bc88d7f395aee4,Сховішча,
+Menu_DeepStorage,86bc88d7f395aee4,Торба,
 Menu_SpellSlot_First,e01ddf6594a4387b,1-ы,
 Menu_SpellSlot_Second,c21365c7ea5b3c9d,2-і,
 Menu_SpellSlot_Third,c0d751710cfbad24,3-і,
@@ -226,7 +226,7 @@ Menu_PreparingSpells_Prepared,5587487c2fb78c43,Падрыхтаваныя зак
 Menu_PreparingSpells_Difficulty,67b0b38839755cdd,Складанасць заклёну,
 Menu_PreparingSpells_Collected,8e5a6f6366c2f0d2,Вядомыя заклёны,
 Menu_PreparingSpells_ToPrepare,d3d50f800212d4b8,Заклёнаў для падрыхтоўкі: {0},
-Menu_PcInfo_Level_Short,ab6378f0885bfb60,Узр.,
+Menu_PcInfo_Level_Short,ab6378f0885bfb60,Уз.,
 Menu_PcInfo_Stats_Title,b4a7365740ef880b,Характарыстыкі,
 Menu_PCInfo_Feats_Title,9194ccf56b9cace0,Адметы,
 Menu_PCInfo_Cleric_Title,f591f98d9b4b6e66,К<size=90%>лірык,
@@ -241,16 +241,16 @@ Menu_CharacterCreation_Uses,9e6151acb057025d,Ужытак,
 Menu_CharacterCreation_Role,14736a2eb9f4159f,Роля,
 Menu_LevelUpButton,61881a7c883c55ed,Павышэнне ўзроўню,
 Menu_Autosaving,afa493a83351b649,Аўтазахаванне...,
-Menu_LoadFile,52598cfd1ecb671b,- Загрузіць файл -,
+Menu_LoadFile,52598cfd1ecb671b,Загрузіць,
 Menu_LoadConfirmation,ceb968b74bd96fd1,Загрузіць файл?,
-Menu_SaveFile,acec141e2297e3b1,- Захаваць файл -,
+Menu_SaveFile,acec141e2297e3b1,Захаваць,
 Menu_NewSaveFile,271e3a08ac409005,Стварыць новы файл захавання...,
 Menu_SaveConfirmation_AltText,204e9847423e522a,Імя файла захавання,
 Menu_SaveFile_Completed,ea989088b8d06612,Захаванне завершана,
 Menu_OverwriteConfirmation,4ed0690185847ea7,Перазапісаць файл?,
 Menu_DeleteConfirmation,623089963bceec02,Выдаліць файл захавання?,
 Journal_Empty,dc255353dbbb37eb,[Гэты журнал пусты.],
-Loading_AnyKey,440aec3a57a1cd69,"Націсні любую клавішу, каб працягнуць",
+Loading_AnyKey,440aec3a57a1cd69,Націсні любую клавішу,
 Loading_Title_DiceChecks,5d341763f5c12b25,Праверкі з кідком,
 Loading_Desc_DiceChecks,844975f2e0136e5c,"Кінь к20. Калі вынік роўны складанасці праверкі (Скл.) або вышэйшы за яе, ты прайшоў праверку.
 
@@ -274,7 +274,7 @@ Loading_Desc_Chimes,a7b7195b317b3154,"У дыялогах з табой гаво
 
 Калі для Перазвону пазначана складанасць (Скл.), ты пачуеш яго толькі тады, калі значэнне характарыстыкі не ніжэйшае за гэты парог.
 
-Калі стаіць пазнака FC, значэнне мусіць быць ніжэйшае за парог.",
+Парог няўдачы (Няўд.) дзейнічае наадварот. Ты пачуеш Перазвон толькі тады, калі значэнне характарыстыкі ніжэйшае за парог.",
 Loading_Title_AbilityScoreMod,ff48b74ef132fd90,Мадыфікатары характарыстык,
 Loading_Desc_AbilityScoreMod,017ad98befa18a9c,Да выніку кідка заўсёды дадаецца мадыфікатар адпаведнай характарыстыкі.,
 Loading_Title_DifficultyClass,95553d45f3fc12bd,Складанасць праверак,
@@ -299,7 +299,7 @@ Loading_Desc_SpellCasting,3ae8e87817e52509,"Праз цябе праходзіц
 Некаторыя заклёны могуць мець наступствы. Часам даводзіцца праходзіць праверку з кідком. Каб даць рады свайму заданню, без заклёнаў не абысціся.",
 Loading_Title_SituationalSpells,06555a02e814b2e4,Сітуацыйныя заклёны,
 Loading_Desc_SituationalSpells,3093928bd027a268,"Некаторыя заклёны можна накласці толькі ў пэўных сітуацыях. Затое калі выпадзе нагода, у цябе з’явіцца іншае выйсце. Дзейснае, хоць часам і рызыкоўнае.",
-Loading_Title_SpellConcentration,30a22c3923dd43aa,Засяроджанне на заклёне,
+Loading_Title_SpellConcentration,30a22c3923dd43aa,Засяроджанне,
 Loading_Desc_SpellConcentration,0199c2af2c735810,"Некаторыя заклёны патрабуюць засяроджання. Адначасова можна засяродзіцца толькі на адным заклёне.
 
 Калі ты атрымаеш дастаткова шкоды, звычайна давядзецца прайсці праверку Целаскладу, каб захаваць засяроджанне. Для цябе гэта, здаецца, не праблема.
@@ -341,9 +341,9 @@ Loading_Desc_DeathSaving,7823fdb4757045b1,"Калі ў цябе застаецц
 Loading_Title_LevelUp,46cc8f367eea8e88,Павышэнне ўзроўню,
 Loading_Desc_LevelUp_Above,3ec394b5a06b477a,"Калі набярэш дастаткова досведу, зможаш павысіць узровень. Вось што тады зменіцца:",
 Loading_Desc_LevelUp_Below,660c9e88cfa159f6,На кожным другім узроўні ты атрымліваеш яшчэ 1 зарад боскага канала.,
-Loading_Desc_LevelUp_Gain_1,cb0f8498421d919d,Адна характарыстыка павышаецца на 1,
-Loading_Desc_LevelUp_Gain_2,1f9bb561df917d4e,Колькасць АЗ павялічваецца ў залежнасці ад мадыфікатара Целаскладу,
-Loading_Desc_LevelUp_Gain_3,5a09f37d7b019c20,Ячэек заклёнаў становіцца больш,
+Loading_Desc_LevelUp_Gain_1,cb0f8498421d919d,+1 да адной характарыстыкі,
+Loading_Desc_LevelUp_Gain_2,1f9bb561df917d4e,Больш АЗ з улікам мадыфікатара Целаскладу,
+Loading_Desc_LevelUp_Gain_3,5a09f37d7b019c20,Больш ячэек заклёнаў,
 Loading_Desc_LevelUp_Gain_4,0c3c082cfa3debdd,Бонус спрактыкаванасці расце,
 Loading_Desc_LevelUp_Gain_5,eeccce80fdf04cb4,Дадаецца адна косць здароўя,
 Loading_Desc_Experience,ff5160861e3ca5dc,"Ты набіраешся досведу, калі выконваеш квэсты, уступаеш у сутыкненні, абчышчаеш кішэні і проста размаўляеш з жыхарамі горада.",
@@ -415,4 +415,4 @@ Intro_Message_Comment_Finish,8911bf6a5fa89aaa,(І не забывай часта
 SpellTutorial,5b1711a629776c24,"<b>Падрыхтоўка заклёнаў</b>. Справа ты бачыш усе даступныя табе заклёны. Перш чым накладаць заклёны, іх трэба падрыхтаваць каля адной са святынь у горадзе. Для кожнага заклёну, які хочаш падрыхтаваць, запоўні пустую ячэйку справа. Падрыхтаваць заклён можна, толькі калі ў цябе ёсць вольная ячэйка заклёнаў адпаведнага ўзроўню.
 
 <b>Ячэйкі заклёнаў</b>. Унізе злева відаць твае ячэйкі заклёнаў. Кожны кружок абазначае адну ячэйку, якую можна выдаткаваць, каб накласці заклён. Накладаць заклёны можна толькі тады, калі для іх ёсць нагода. Калі падчас размовы можна накласці пэўны заклён, яго кнопка засвеціцца. Кнопкі заклёнаў з’явяцца побач з ячэйкамі, калі скончыш падрыхтоўку.",
-DicePart_vs,f130559f0e7ff9f8,супраць,
+DicePart_vs,f130559f0e7ff9f8,[],

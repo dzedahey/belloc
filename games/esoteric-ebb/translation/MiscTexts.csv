@@ -8,7 +8,7 @@ QuestingTree,bf3ccae3b34c37d0,Дрэва квэстаў,
 Questing,5451c3a03e294eca,Пошукі,
 Inventory,758f487fe8e9fcc5,Інвентар,
 Journal,43b7c75d56f02a88,Журнал,
-Spellbook,5960a44a15a409ee,Кніга заклёнаў,
+Spellbook,5960a44a15a409ee,Заклёны,
 Success,c88a0b907419a70c,Поспех,
 Failure,7031edbcf9c42caa,Няўдача,
 Failed,031a8f0f659df890,Правалена,
@@ -33,17 +33,17 @@ Crowns_Gained,ee819358a0aaeb7f,Атрыманы прадмет: «Жменька
 Item_Gained,1a6000eb92e72344,Атрыманы прадмет: «{0}».,
 Feat_Unlocked,435fb9e33af0dc8a,Адкрыта адмета «{0}»,
 Feat_Unlocked_NoName,1046f56257986103,Адмета адкрыта,
-Feat_EmptySlot,bd50bf0fc88ef950,[Вольнае месца для адметы],
+Feat_EmptySlot,bd50bf0fc88ef950,[Вольнае месца],
 QuestPoint_Added,a84036c94767508b,«{0}» дададзена.,
 QuestPoint_Completed,8878b527b43b569f,«{0}» выканана.,
 QuestPoint_Updated,e84ede947514da03,«{0}» абноўлена.,
 TriInteraction_Enter,dc8659db6d416dc3,Увайсці,
 TriInteraction_Trifle,69b09a7f0b3da21e,Хапнуць,
-TriInteraction_Behold,3f5affd9bba8d2e1,Агледзець,
-TriInteraction_Engage,3e78dfab958097aa,Дзейнічаць,
+TriInteraction_Behold,3f5affd9bba8d2e1,<size=75%>Зірнуць</size>,
+TriInteraction_Engage,3e78dfab958097aa,Дзеяць,
 Examine_Examine,8898b9f2350b2bf3,Агледзець,
 Examine_Memorize,ad1096e9f7c3eea6,Запомніць,
-Examine_Consume,6b615cfb6c3e6ff4,Выкарыстаць,
+Examine_Consume,6b615cfb6c3e6ff4,Ужыць,
 Haggle,a171cd336c1c1a6d,[Зніжка: {0}%],
 Check,9d60841e0a7891df,Праверка,
 IROLL_Strength,d4772d1bb153f4b3,[праверка: Сіла],
@@ -172,7 +172,7 @@ Choice_ASDecrease,f29d2169e538bcdb,Характарыстыка зменшана
 Lost_Item,c92072f3dd81040d,Страчана: {0}.,
 Lost_Crowns,daf106c3e1bcb4ea,Страчана крон: {0}.,
 Lost_Crowns_All,43750cf51b68fc30,Страчана крон: {0}. Цяпер у мяне ніводнай.,
-DayMessage_Day,24e4ff69d09490c9,Дзень {0},
+DayMessage_Day,24e4ff69d09490c9,Дз. {0},
 DayMessage_Night,4e9f8db8242b57e7,Ноч,
 DayMessage_Date_Day22,182b5bf5cb5e80cf,"22 сакавіка, 27 ПЭ",
 DayMessage_Date_Day23,31480f77f37fca9c,"23 сакавіка, 27 ПЭ",
@@ -411,8 +411,8 @@ PayCrowns_HaggledProfit,a487bef46151836d,"Так таргаваўся, што я
 Feat_CantEquip_Cooldown,fd44d6f5fb535188,Змагу задзейнічаць гэтую адмету толькі заўтра.,
 Feat_CantEquip_ToManyFeats,b8f2b829e6f3861b,Выбрана зашмат адмет.,
 Exhaustion_WellRested_Gone,df587ca7f37a0c7a,Эфект «Добра адпачыў» скончыўся.,
-SheetRoll_Behold,b483362db24b5119,Агледзець (скл. {0}),
-Sheet_BeholdBackground,5ec51f64d66c8e06,Узровень {0} «{1}»,
+SheetRoll_Behold,b483362db24b5119,Зірнуць (скл. {0}),
+Sheet_BeholdBackground,5ec51f64d66c8e06,Уз. {0} · {1},
 Democratic_Heal,1dab5acb8495dcf9,[Дэмакратычны веснік] Адноўлена {0} (1к4) АЗ.,
 DialogError,8fa5397f6839c6cb,УВАГА! ПАМЫЛКА Ў ДЫЯЛОГУ «{0}»,
 DialogWarning,3f8107e2eb6f64e2,УВАГА! У дыялогу «{0}» бракуе радка,
@@ -749,24 +749,24 @@ Race_Monstrosity,3b9da656aec79069,Пачвара,
 Race_Plant,0bd287f6ce17c0df,Расліна,
 Race_Fey,eceaa44320e415a1,Фейская істота,
 Race_Elemental,4309e83a3ded6e66,Элементаль,
-Alignment_Lawful_Good,610d6761fc883d4e,"Прынцыпова-
-добры",
-Alignment_Neutral_Good,a9e4cd9c7fb6e8a2,"Нейтральна-
-добры",
-Alignment_Chaotic_Good,2bdf5f32cfc8e377,"Хаатычна-
-добры",
-Alignment_Lawful_Neutral,e7d7554861add0ea,"Прынцыпова-
-нейтральны",
-Alignment_True_Neutral,cb44367a4375367a,"Поўнасцю
-нейтральны",
-Alignment_Chaotic_Neutral,5b9eb0c38b2ec7f6,"Хаатычна-
-нейтральны",
-Alignment_Lawful_Evil,16bf6f774f6cbfed,"Прынцыпова-
-злы",
-Alignment_Neutral_Evil,adf3379229bd35b4,"Нейтральна-
-злы",
-Alignment_Chaotic_Evil,b2d774269d955ca8,"Хаатычна-
-злы",
+Alignment_Lawful_Good,610d6761fc883d4e,"<size=70%>Прынцыпова-
+добры</size>",
+Alignment_Neutral_Good,a9e4cd9c7fb6e8a2,"<size=70%>Нейтральна-
+добры</size>",
+Alignment_Chaotic_Good,2bdf5f32cfc8e377,"<size=70%>Хаатычна-
+добры</size>",
+Alignment_Lawful_Neutral,e7d7554861add0ea,"<size=70%>Прынцыпова-
+нейтральны</size>",
+Alignment_True_Neutral,cb44367a4375367a,"<size=70%>Поўнасцю
+нейтральны</size>",
+Alignment_Chaotic_Neutral,5b9eb0c38b2ec7f6,"<size=70%>Хаатычна-
+нейтральны</size>",
+Alignment_Lawful_Evil,16bf6f774f6cbfed,"<size=70%>Прынцыпова-
+злы</size>",
+Alignment_Neutral_Evil,adf3379229bd35b4,"<size=70%>Нейтральна-
+злы</size>",
+Alignment_Chaotic_Evil,b2d774269d955ca8,"<size=70%>Хаатычна-
+злы</size>",
 GlossaryTags_City,fc33f73246f48295,Горад,
 GlossaryTags_Skills,66d0f523a379b2de,Уменні,
 GlossaryTags_Esoterics,089e71dafd629fbc,Эзатэрыка,
