@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.9.0",
+  "version": "0.9.1",
   "date": "2026-12-27",
-  "changes": "Аўтаабнаўленне перакладаў цяпер уключаецца толькі з вашай згоды на ўкладцы «Абнаўленні». З’явіліся журнал дзеянняў з паўторам, сартаванне спіса і пераклады супольнасці: першы — It Takes Two. Новы пераклад 7 Days to Die патрабуе гэтай версіі.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.0",
+  "changes": "На панэлі Esoteric Ebb больш не паказваецца неактыўны блок шрыфтоў: плагін шрыфтоў адкліканы. Калі шрыфты ўжо стаяць, іх можна выдаліць.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.1",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.0/belloc-launcher_0.9.0.zip",
-   "sha256": "32ea2739ce7e0aea1f02dfae54fd1a667f90ac402bccc4315b6ae9d63a4deb32",
-   "size": 111561522
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.1/belloc-launcher_0.9.1.zip",
+   "sha256": "c576b854beb5f15312b2e87e4424db9631498cd3f55a4ce69e0e3f12ac0a4e7d",
+   "size": 111560922
   }
  },
  "games": {
