@@ -1,0 +1,37 @@
+{
+ "name": "Esoteric Ebb",
+ "engine": "csv-folder",
+ "steam_appid": 2057760,
+ "source_lang": "en",
+ "hint_lang": null,
+ "credits": "Нейрапераклад: мадэль GPT-6.3 Astra High. Кіраўнік праекта: Віталь Аляхновіч. Пераклад прайшоў рэдактуру, і жывая вычытка працягваецца.",
+ "_from_original": "Заглушка [] адпавядае фрагменту ў Official. Захоўваем пазіцыю сярод фраз, разметку і пунктуацыю. Гл. STYLE.md.",
+ "from_original": "\\A[^\\w\\[\\]]+\\Z|\\[\\]|(?<=\"</i>)[\\s\\S]+|[âêąę]\\b|(?<![</=\\w])(?:\\w(?:[^\\[\\]<>\"«»!?()'.âêąę-]|[âêąę](?=\\w)|(?<=\\w)['-](?=\\w))*[^\\Wâêąę]|\\w)",
+ "csv_folder": {
+  "dir": "Esoteric Ebb_Data/StreamingAssets/Localization",
+  "official": "Official",
+  "template": "Template",
+  "target": "Belarusian",
+  "code": "BE",
+  "langs": {
+   "en": "EN"
+  },
+  "fixed": {
+   "LanguageDropdown": "Беларуская",
+   "FallbackLanguage": "EN"
+  },
+  "skip": "^Glossary_(GlobalMatchRule|AdditionalMatchRule_[0-9]+)$"
+ },
+ "release": {
+  "title": "Беларускі пераклад Esoteric Ebb для галінкі Steam localization",
+  "version": "0.9.0",
+  "exe": "Esoteric Ebb.exe",
+  "file": "EsotericEbb_BE",
+  "language_name": "Беларуская",
+  "menu": "Settings → Language",
+  "contents": "Пераклад працуе толькі на галінцы localization у Steam.\nЗачыніце гульню. У бібліятэцы Steam націсніце правай кнопкай мышы на Esoteric Ebb.\nВыберыце Properties → Game Versions & Betas → localization (Localization Branch).\nДачакайцеся абнаўлення гульні і ўсталюйце пераклад.\nУ гульні выберыце Settings → Language → Беларуская.\n\nПеракладзены дыялогі, заданні і інтэрфейс — усяго {strings} радкоў.",
+  "how": "Ён стварае папку беларускай мовы ў каталогу гульні.\nEsoteric Ebb_Data/StreamingAssets/Localization/Belarusian\nАрыгінальныя файлы і іншыя мовы застаюцца без змен.",
+  "readme": "release/readme.txt",
+  "changes": "Толькі для галінкі localization у Steam. Беларуская мова дадаецца асобна. Перакладзены ўсе 81 846 непустых радкоў."
+ }
+}
