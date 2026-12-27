@@ -1,6 +1,7 @@
 {title}
 Версія {version} · {date}
 {credits}
+Чалавек яшчэ не вычытаў тэкст цалкам.
 
 Гэта неафіцыйны фанацкі пераклад гульні {game}.
 Праверана на файлах Esoteric Ebb 1.3 для Windows, зборка Steam {buildid}.
