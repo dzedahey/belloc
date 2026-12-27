@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.8.2",
-  "date": "2026-12-26",
-  "changes": "На Windows лаўнчар знаходзіць Alan Wake II у Epic Games Store і дазваляе запусціць гульню праз Epic. У раздзеле «Хто пераклаў» націсніце на імя са стрэлкай, каб адкрыць профіль аўтара.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.2",
+  "version": "0.9.0",
+  "date": "2026-12-27",
+  "changes": "Аўтаабнаўленне перакладаў цяпер уключаецца толькі з вашай згоды на ўкладцы «Абнаўленні». З’явіліся журнал дзеянняў з паўторам, сартаванне спіса і пераклады супольнасці: першы — It Takes Two. Новы пераклад 7 Days to Die патрабуе гэтай версіі.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.0",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.2/belloc-launcher_0.8.2.zip",
-   "sha256": "31df06cf4678ca1b53f4b06ffc9d1c3f8203423184e73985da7a7ccb30945dbb",
-   "size": 110937337
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.0/belloc-launcher_0.9.0.zip",
+   "sha256": "32ea2739ce7e0aea1f02dfae54fd1a667f90ac402bccc4315b6ae9d63a4deb32",
+   "size": 111561522
   }
  },
  "games": {
