@@ -27,6 +27,8 @@ $loader = (Resolve-Path -LiteralPath (Read-Host "Шлях да папкі BepInE
 dotnet build games/esoteric-ebb/fonts/BelarusianFonts/BelarusianFonts.csproj -c Release "-p:Loader=$loader" --artifacts-path local/esoteric-ebb/build/font-plugin/artifacts
 ```
 
+З той самай зборкай гульні і BepInEx 794 атрымліваецца той самы DLL байт у байт: у ім няма PDB і лакальных шляхоў.
+
 3. Скапіруйце `EsotericEbb.BelarusianFonts.dll` з падпапкі
    `artifacts/bin/BelarusianFonts/release` у `BepInEx/plugins/BelarusianFonts`.
 4. Побач з DLL у падпапку `fonts` пакладзіце статычныя TTF з беларускай кірыліцай.
