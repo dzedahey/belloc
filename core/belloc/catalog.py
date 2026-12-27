@@ -57,12 +57,14 @@ import base64
 import binascii
 import datetime
 import hashlib
+import http.client
 import io
 import json
 import os
 import re
 import shutil
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -91,6 +93,8 @@ COVER_HOSTS = {"cdn2.unrealengine.com"}      # CDN крамы Epic: гульні
 APPDETAILS = "https://store.steampowered.com/api/appdetails?appids={}&filters=basic"
 MAX_PACKAGE = 256 << 20             # пакет: спампаваны zip і ўсё, што ў ім, разам
 MAX_FILES = 10000                   # файлаў у пакеце
+RETRIES = 5                         # спроб запар без новых байтаў, пакуль спампоўка не здаецца
+RETRY_DELAY = 2                     # секунд перад паўторам (×нумар спробы)
 VERSION_RE = re.compile(r"[0-9]+(\.[0-9]+){0,3}")
 SHA_RE = re.compile(r"[0-9a-f]{64}")
 LAUNCHER_ZIP = re.compile(r"belloc-launcher_([0-9.]+)\.zip")
@@ -354,8 +358,102 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+def _mb(n: int) -> str:
+    return f"{n / (1 << 20):.1f}".replace(".", ",")
+
+
+def _transient(e: BaseException) -> bool:
+    """Ці варта паўтарыць спробу: абрыў, тайм-аўт, збой сервера — так; 404 і чужое перанакіраванне — не."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code == 429
+    if isinstance(e, urllib.error.URLError):
+        return isinstance(e.reason, OSError)
+    return isinstance(e, (OSError, http.client.HTTPException))
+
+
+def _open_from(src: str, timeout: float, mod: bool, start: int):
+    """(паток, з якога байта ён ідзе, колькі ў ім байтаў або None) — з Range, калі start > 0.
+    Сервер можа Range праігнараваць і аддаць файл з пачатку (200, а не 206)."""
+    if "://" not in src:
+        f = open(src, "rb")
+        size = os.fstat(f.fileno()).st_size
+        start = min(start, size)
+        f.seek(start)
+        return f, start, size - start
+    check, opener = (external_url, _external_opener) if mod else (safe_url, _opener)
+    if not check(src):
+        raise ValueError(f"нельга спампаваць: {src}")
+    headers = {"User-Agent": "belloc"}
+    if start:
+        headers["Range"] = f"bytes={start}-"
+    r = opener.open(urllib.request.Request(src, headers=headers), timeout=timeout)
+    at = 0
+    if start and r.status == 206:
+        m = re.fullmatch(r"bytes (\d+)-\d+/(\d+|\*)", r.headers.get("Content-Range", "").strip())
+        if not m or int(m.group(1)) != start:
+            r.close()
+            raise http.client.HTTPException("дзіўны Content-Range")
+        at = start
+    length = r.headers.get("Content-Length")
+    return r, at, int(length) if length and length.isdigit() else None
+
+
+def _fetch(src: str, part: str, limit: int, timeout: float, progress=None, *, mod: bool = False) -> int:
+    """Спампаваць src у файл part і вярнуць яго памер. Калі part ужо ёсць — дакачаць з яго
+    канца; пры абрыве сувязі — паўтарыць з таго месца, дзе спынілася (RETRIES спроб запар без
+    новых байтаў). Сервер кажа памер (Content-Length) — недакачаны файл не прымаецца моўчкі:
+    http.client пры абрыве проста вяртае менш байтаў, чым абяцаў."""
+    got = os.path.getsize(part) if os.path.isfile(part) else 0
+    if got > limit:
+        got = 0
+    fails = 0
+    total = None
+    with open(part, "r+b" if got else "wb") as f:
+        while True:
+            before = got
+            try:
+                stream, at, length = _open_from(src, timeout, mod, got)
+                with stream:
+                    if at != got:                   # Range не прыняты — нанова
+                        f.seek(0)
+                        f.truncate()
+                        got = before = 0
+                    f.seek(got)
+                    f.truncate()
+                    if length is not None:
+                        total = got + length
+                        if total > limit:
+                            raise ValueError(f"больш за {limit} байтаў: {src}")
+                    while True:
+                        chunk = stream.read(min(1 << 20, limit + 1 - got))
+                        if not chunk:
+                            break
+                        f.write(chunk)
+                        got += len(chunk)
+                        if got > limit:
+                            raise ValueError(f"больш за {limit} байтаў: {src}")
+                        if progress:
+                            progress(got)
+                if total is None or got >= total:
+                    return got
+                error = f"сувязь абарвалася на {_mb(got)} з {_mb(total)} МБ"
+            except (OSError, http.client.HTTPException) as e:
+                if isinstance(e, urllib.error.HTTPError) and e.code == 416 and got:
+                    got = 0                         # .part не ад гэтага файла — нанова
+                    continue
+                if not _transient(e):
+                    raise
+                error = f"{e}"
+            fails = 0 if got > before else fails + 1
+            if fails >= RETRIES:
+                left = f" (спампавана {_mb(got)} з {_mb(total)} МБ)" if total else ""
+                raise ConnectionError(f"{error}{left}")
+            time.sleep(RETRY_DELAY * fails)
+
+
 def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str:
-    """Пакет перакладу ў cache (калі ўжо ёсць з тым жа sha256 — не спампоўваецца)."""
+    """Пакет перакладу ў cache (калі ўжо ёсць з тым жа sha256 — не спампоўваецца).
+    Спампоўка ідзе ў <пакет>.part: пры абрыве сувязі ён застаецца і наступная спроба дакачвае."""
     pkg = entry["package"]
     want = str(pkg.get("sha256", "")).lower()
     if len(want) != 64 or any(c not in "0123456789abcdef" for c in want):
@@ -371,16 +469,27 @@ def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str
     dst = paths.inside(cache, f"external-{want}.zip" if mod else name)
     if os.path.exists(dst) and (not mod or os.path.getsize(dst) == limit) and sha256(dst) == want:
         return dst
-    try:
-        data = _get(pkg["url"], timeout, limit, mod=mod, progress=progress)
-    except (ValueError, urllib.error.URLError) as e:
-        raise SystemExit(f"Пакет перакладу не спампаваны: {e}")
-    if (mod and len(data) != limit) or hashlib.sha256(data).hexdigest() != want:
-        raise SystemExit("Пакет перакладу пашкоджаны (sha256 не супадае) — паспрабуйце пазней.")
-    with open(dst + ".part", "wb") as f:
-        f.write(data)
-    os.replace(dst + ".part", dst)
-    return dst
+    size = pkg.get("size") if type(pkg.get("size")) is int and pkg["size"] > 0 else None
+    part = dst + ".part"
+    for fresh in (False, True):
+        if fresh:                                  # дакачалі стары .part — праверым з нуля
+            os.remove(part)
+        resumed = os.path.isfile(part)
+        try:
+            got = _fetch(pkg["url"], part, limit, timeout, progress, mod=mod)
+        except (ValueError, OSError, http.client.HTTPException) as e:
+            raise SystemExit(f"Пакет не спампаваны: {e}. Праверце сувязь (або VPN) і паспрабуйце "
+                             "яшчэ раз — спампоўка працягнецца з таго ж месца.")
+        if (not mod or got == limit) and sha256(part) == want:
+            os.replace(part, dst)
+            return dst
+        if not resumed:
+            break
+    os.remove(part)
+    if size and got != size:
+        raise SystemExit(f"Пакет спампаваны не цалкам ({_mb(got)} з {_mb(size)} МБ) — "
+                         "паспрабуйце яшчэ раз.")
+    raise SystemExit("Пакет пашкоджаны (sha256 не супадае з каталогам) — паспрабуйце пазней.")
 
 
 def open_package(path: str, dest: str) -> dict:

@@ -23,6 +23,18 @@ def archive(files):
     return stream.getvalue()
 
 
+class Net:
+    """Падробная сетка для catalog.download: аддае return_value, лічыць запыты."""
+    def __init__(self):
+        self.return_value, self.calls = b"", 0
+
+    def open(self, req, timeout=None):
+        self.calls += 1
+        r = io.BytesIO(self.return_value)
+        r.status, r.headers = 200, {"Content-Length": str(len(self.return_value))}
+        return r
+
+
 def offer(version, data=b""):
     return {"version": version, "package": {"url": fonts.package_url(version),
             "sha256": hashlib.sha256(data).hexdigest(), "size": len(data) or 1}}
@@ -38,7 +50,7 @@ class FontsTest(unittest.TestCase):
         self.enterContext(patch.object(fonts, "WINDOWS", True))
         self.enterContext(patch.object(fonts, "LOADER_SHA", hashlib.sha256(self.loader).hexdigest()))
         self.running = self.enterContext(patch.object(fonts.games, "game_running", return_value=False))
-        self.fetch = self.enterContext(patch.object(catalog, "_get"))
+        self.fetch = self.enterContext(patch.object(catalog, "_opener", Net()))
         self.row = dict(id=fonts.GAME, dir=str(self.root), entry={}, appid=1)
         self.folder = self.root / fonts.PLUGIN
         self.package()
@@ -112,10 +124,10 @@ class FontsTest(unittest.TestCase):
         self.running.return_value = True
         with self.assertRaises(fonts.games.Busy):
             self.run_action()
-        self.fetch.assert_not_called()
+        self.assertEqual(self.fetch.calls, 0)
         self.running.return_value = False
         self.fetch.return_value = b"bad"
-        with self.assertRaisesRegex(SystemExit, "sha256"):
+        with self.assertRaisesRegex(SystemExit, "не цалкам"):
             self.run_action()
         for extra in ({"../bad": b"x"}, {fonts.LOADER: b"bad"}):
             self.package(extra=extra)
