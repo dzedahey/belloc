@@ -3,12 +3,12 @@
  "launcher": {
   "version": "0.9.2",
   "date": "2026-12-27",
-  "changes": "Спампоўка лаўнчара, перакладаў і шрыфтоў больш не ламаецца пры абрыве сувязі: працягваецца з таго ж месца. Пры абнаўленні лаўнчара відаць, колькі ўжо спампавана.",
+  "changes": "Спампоўка лаўнчара і перакладаў больш не ламаецца пры абрыве сувязі: працягваецца з таго ж месца. Пры абнаўленні лаўнчара відаць, колькі ўжо спампавана. Блок шрыфтоў Esoteric Ebb прыбраны.",
   "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.2",
   "package": {
    "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.2/belloc-launcher_0.9.2.zip",
-   "sha256": "ceea72e1496904fbc3a5fce34f1e41cebefe4d58f8ca70bbf1fed334073f6076",
-   "size": 111565890
+   "sha256": "25ac531ad2dbffc47bceb4b836d4fc01e2cabb1ad81bce8dd8db52aa2d8e75c8",
+   "size": 111553532
   }
  },
  "games": {
