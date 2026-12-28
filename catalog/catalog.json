@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.9.4",
+  "version": "0.9.5",
   "date": "2026-12-28",
-  "changes": "Лаўнчар падтрымлівае пераклад Pony Island 1.1. Цяпер ён дадае ў моўную табліцу гульні кароткія надпісы са сцэн і дадатковыя ключы для рэплік і ўводу.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.4",
+  "changes": "На Windows можна ўсталяваць беларускі пераклад The Witcher Adventure Game для зборкі Steam 1202166.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.5",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.4/belloc-launcher_0.9.4.zip",
-   "sha256": "a92afa553f015d1f22ae7c1314c680a3d73b4fdfda92501d5be7c98203cacd30",
-   "size": 111014313
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.5/belloc-launcher_0.9.5.zip",
+   "sha256": "c85636b73ee9fe014fd04c4ed6c2ca05bfe8f48f6f6b54769a91ad9036fd2912",
+   "size": 111207183
   }
  },
  "games": {
@@ -1614,6 +1614,53 @@
     ],
     "crc_catalog": null
    }
+  },
+  "the-witcher-adventure-game": {
+   "name": "The Witcher Adventure Game",
+   "stores": {
+    "steam": 303800
+   },
+   "engine": "unity-twag",
+   "payload_schema": 1,
+   "version": "0.9.0",
+   "date": "2026-12-28",
+   "changes": "Першы тэставы выпуск для belloc на аснове беларусізатара 1.0.",
+   "contents": "Інтэрфейс, карткі, правілы, тытры, назвы на мапе і субтытры. Толькі для Windows, зборка Steam 1202166.",
+   "steam_buildid": "1202166",
+   "exe": "TheWitcherAdventureGame.exe",
+   "language_name": "Беларуская",
+   "replaces": "Polski",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Аўтар перакладу — Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/the-witcher-adventure-game-v0.9.0",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/303800/header.jpg?t=1749200728",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/the-witcher-adventure-game-v0.9.0/the-witcher-adventure-game-0.9.0.zip",
+    "sha256": "5ee161fe25712a13792c3dbc3420f3a5a4dce97f9cea611b12cf4799a05a7756",
+    "size": 665192
+   },
+   "probe": {
+    "schema": 1,
+    "engine": "unity-twag",
+    "game_id": "the-witcher-adventure-game",
+    "game": "The Witcher Adventure Game",
+    "steam_appid": 303800,
+    "steam_buildid": "1202166",
+    "version": "0.9.0",
+    "twag": {},
+    "assets": [
+     "fonts/glyphs.json",
+     "fonts/Serif-OFL.txt",
+     "fonts/Arimo-OFL.txt",
+     "fonts/3639.png",
+     "fonts/3635.png",
+     "fonts/3631.png",
+     "fonts/3633.png",
+     "fonts/1123.png",
+     "fonts/3637.png",
+     "fonts/3590.png"
+    ]
+   },
+   "added": "2026-12-28"
   },
   "zero-parades": {
    "name": "Zero Parades",
