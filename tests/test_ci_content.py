@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from ci_content import changed_files, select_checks
-from test_readme import broken_links
+from test_readme import broken_links, readmes
 
 
 class ContentTest(unittest.TestCase):
@@ -55,6 +55,13 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(select_checks(paths)["checks"], "full")
         git.side_effect = [b"other\nhead\n"]
         self.assertEqual(changed_files("base", "head"), [])
+
+    def test_readme_scope(self):
+        for folder in ("games/one", "docs", "local/other", ".venv/pkg", "build", ".claude/worktrees/demo"):
+            path = self.root / folder
+            path.mkdir(parents=True, exist_ok=True)
+            (path / "README.md").touch()
+        self.assertCountEqual(readmes(self.root), [self.root / "games/one/README.md", self.root / "docs/README.md"])
 
     def test_local_links(self):
         readme = self.root / "games/README.md"

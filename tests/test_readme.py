@@ -1,6 +1,5 @@
 """Лакальныя спасылкі і прыватныя шляхі ў README рэпазіторыя. Без сеткі."""
 import re
-import subprocess
 import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -33,15 +32,21 @@ def broken_links(root, readme, text):
             yield url
 
 
+def readmes(root):
+    # Не заходзім у лакальныя працоўныя дрэвы, зборкі і ўсталяваныя бібліятэкі.
+    for folder, dirs, files in root.walk():
+        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "local", "build", "dist", "__pycache__"}]
+        if folder == root / ".claude" and "worktrees" in dirs:
+            dirs.remove("worktrees")
+        if "README.md" in files:
+            yield folder / "README.md"
+
+
 class ReadmeTest(unittest.TestCase):
     def test_readmes(self):
-        # У local/ могуць быць іншыя працоўныя дрэвы з уласнымі README.
-        files = subprocess.check_output(["git", "ls-files", "-z", "--", "README.md", "*/README.md"],
-                                        cwd=ROOT).decode("utf-8").split("\0")[:-1]
-        self.assertIn("README.md", files)
-        for name in files:
-            with self.subTest(path=name):
-                readme = ROOT / name
+        self.assertTrue((ROOT / "README.md").is_file())
+        for readme in readmes(ROOT):
+            with self.subTest(path=readme.relative_to(ROOT)):
                 self.assertFalse(readme.is_symlink())
                 text = readme.read_text(encoding="utf-8")
                 self.assertIsNone(LOCAL_PATH.search(text), "Лакальны шлях у README")
