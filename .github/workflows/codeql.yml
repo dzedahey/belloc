@@ -4,6 +4,16 @@ name: CodeQL
 on:
   pull_request:
     branches: [main]
+    # Калі зменены толькі гэтыя файлы, дастаткова асноўнага CI.
+    paths-ignore:
+      - "games/*/translation/**/*.csv"
+      - "games/*/glossary.json"
+      - "games/*/lint_allow.txt"
+      - "games/*/STYLE.md"
+      - "games/*/CHANGELOG.md"
+      - "catalog/catalog.json"
+      - "catalog/catalog.json.sig"
+      - "**/README.md"
   schedule:
     - cron: "37 4 * * 1"  # панядзелак, 04:37 UTC
 
