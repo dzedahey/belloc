@@ -10,8 +10,7 @@
                 з застаўкамі раёнаў; 5 — Unity StringTable з catalog.bin;
                 6 — Northlight COTR v2 для Alan Wake II;
                 7 — Northlight для Firebreak, Control і першага Alan Wake;
-                8 — Unity TextAsset CSV з дадатковымі ключамі ці адборам
-                кароткіх надпісаў паводле хэшаў). SCHEMA —
+                8 — Unity TextAsset CSV з секцыяй scenes). SCHEMA —
                 найбольшая версія, якую разумее гэты код
   engine        імя рухавіка ("engine" з game.json)
   game_id, game імя папкі ў games/ і назва гульні

@@ -13,9 +13,9 @@ from .common import SECTION
 def payload(loc: Loc) -> dict:
     section = loc.section(SECTION)
     result = {"textasset_csv": section, "source_lang": loc.source_lang}
-    scenes = section.get("scenes", {})
-    if scenes.get("extra_keys") or scenes.get("include_hashes"):
-        result["schema"] = 8  # стары лаўнчар прапусціў бы частку моўнай табліцы
+    # Нават без дадатковых ключоў стары лаўнчар прапускае кароткія надпісы пры сканаванні.
+    if "scenes" in section:
+        result["schema"] = 8
     return result
 
 

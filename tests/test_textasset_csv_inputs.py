@@ -27,11 +27,11 @@ class ExtraKeysTest(unittest.TestCase):
     def test_no_extra_keys(self):
         self.assertEqual(self.scan([], ["word"]), {})
 
-    def test_additional_scene_keys_require_schema_8(self):
+    def test_scenes_require_schema_8(self):
         loc = mock.Mock(source_lang="en")
-        for field in ("extra_keys", "include_hashes"):
-            with self.subTest(field=field):
-                scenes = {field: ["word" if field == "extra_keys" else csv.key_hash("word")]}
+        for scenes in ({}, {"ignore": ["word"]}, {"extra_keys": [], "include_hashes": []},
+                       {"extra_keys": ["word"]}, {"include_hashes": [csv.key_hash("word")]}):
+            with self.subTest(scenes=scenes):
                 loc.section.return_value = {"scenes": scenes}
                 result = engine.payload(loc)
                 self.assertEqual(result["textasset_csv"]["scenes"], scenes)
@@ -41,13 +41,10 @@ class ExtraKeysTest(unittest.TestCase):
                 with mock.patch.object(payload, "SCHEMA", 7):
                     self.assertFalse(catalog.supported(entry))
 
-    def test_legacy_payload_keeps_base_schema(self):
+    def test_without_scenes_keeps_base_schema(self):
         loc = mock.Mock(source_lang="en")
-        for section in ({}, {"scenes": {"ignore": ["word"]}},
-                        {"scenes": {"extra_keys": [], "include_hashes": []}}):
-            with self.subTest(section=section):
-                loc.section.return_value = section
-                self.assertNotIn("schema", engine.payload(loc))
+        loc.section.return_value = {}
+        self.assertNotIn("schema", engine.payload(loc))
 
 
 class SceneInputsTest(unittest.TestCase):
