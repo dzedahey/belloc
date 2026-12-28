@@ -331,6 +331,11 @@ local/venv-release/Scripts/python -m pip install --no-deps <наша кола py
 
 ## Зборка лаўнчара
 
+З версіі 0.9.5 для зборкі на Windows патрэбны кампілятар C# з .NET Framework 4.
+Для The Witcher Adventure Game зборка кампілюе `BuildLabels.cs`. Пры першай зборцы
+яна спампоўвае Mono.Cecil 0.10.4 з NuGet, правярае SHA-256 пакета і бібліятэкі
+і захоўвае яе ў `local/tools/twag/`. Кампілятар гульцу не патрэбны.
+
 ```bash
 python launcher/build.py      # → local/launcher/belloc-launcher_<версія>.zip (запускальнік + app-<версія>/)
 python -X utf8 -m belloc catalog-launcher local/launcher/belloc-launcher_<версія>.zip --changes "…"
