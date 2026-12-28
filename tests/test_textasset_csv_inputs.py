@@ -1,64 +1,37 @@
-"""Дадатковыя ключы лакалізацыі з Mono і кароткія надпісы ў сцэнах."""
-import struct
+"""Дадатковыя ключы лакалізацыі і кароткія надпісы ў сцэнах."""
 import unittest
 from unittest import mock
 
-from belloc import catalog, payload
 from belloc.engines import unity_textasset_csv as engine
-from belloc.engines.unity_textasset_csv import managed, scene_text, textasset_csv as csv
+from belloc.engines.unity_textasset_csv import scene_text, textasset_csv as csv
 
 
-def assembly(heap):
-    # Сінтэтычныя метаданыя з двума патокамі і пустым нулявым радком.
-    header = b"BSJB" + bytes(12) + struct.pack("<HH", 0, 2)
-    header += bytes(8) + b"#Blob\0\0\0"
-    header += struct.pack("<II", 48, len(heap) + 1) + b"#US\0"
-    return b"prefix__" + header + b"\0" + heap
+class ExtraKeysTest(unittest.TestCase):
+    def scan(self, keys, existing=(), found=None):
+        config = {"scenes": {"extra_keys": keys}}
+        rows = [(0, "t", t, {"en": t}, "") for t in existing]
+        with mock.patch.object(scene_text, "scan", return_value=dict(found or {})):
+            return csv.scan_scenes(config, "en", rows, "unused")
 
+    def test_exact_case_and_punctuation(self):
+        found = self.scan(["word", "WORD", "Example...", "Example."], ["WORD", "Example."])
+        self.assertEqual(set(found), {"word", "Example..."})
 
-def literal(s):
-    data = s.encode("utf-16-le") + b"\x01"
-    n = len(data)
-    if n < 128:
-        return bytes([n]) + data
-    if n < 16384:
-        return (n | 0x8000).to_bytes(2, "big") + data
-    return (n | 0xc0000000).to_bytes(4, "big") + data
+    def test_no_duplicates_or_replaced_context(self):
+        found = self.scan(["word", "word", "sign"], found={"sign": ["object"]})
+        self.assertEqual(set(found), {"word", "sign"})
+        self.assertEqual(found["sign"], ["object"])
+        self.assertEqual(len(found["word"]), 1)
 
+    def test_no_extra_keys(self):
+        self.assertEqual(self.scan([], ["word"]), {})
 
-class ManagedStringsTest(unittest.TestCase):
-    def test_sizes_and_padding(self):
-        texts = ["слова", "я" * 64, "z" * 8192]
-        data = assembly(b"".join(map(literal, texts)) + bytes(3))
-        self.assertEqual(list(managed.user_strings(data)), texts)
-
-    def test_broken_metadata(self):
-        for data in (b"", b"BSJB" + bytes(14), assembly(b"\xe1"), assembly(b"\x80"),
-                     assembly(b"\x04grid"), assembly(b"\x05a"), assembly(literal("ok"))[:-1]):
-            with self.assertRaises(ValueError):
-                list(managed.user_strings(data))
-
-    def test_only_wanted_keys_and_exact_case(self):
-        strings = ["word", "WORD", "<abc> Hello there?", "other", "unused"]
-        data = assembly(b"".join(map(literal, strings)))
-        rows = [(0, "t", t, {"en": t}, "") for t in ("WORD", "other")]
-        config = {"scenes": {"managed_hashes": list(map(csv.key_hash, [
-            "word", "WORD", "Hello there?", "other"]))}}
-        with mock.patch.object(scene_text, "scan", return_value={"sign": ["object"]}), \
-                mock.patch("builtins.open", mock.mock_open(read_data=data)):
-            result = csv.scan_scenes(config, "en", rows, "test")
-        self.assertEqual(set(result), {"sign", "word", "Hello there?"})
-
-    def test_schema_for_managed_only(self):
+    def test_payload_keeps_base_schema(self):
         loc = mock.Mock(source_lang="en")
-        loc.section.return_value = {"scenes": {}}
-        self.assertNotIn("schema", engine.payload(loc))
-        loc.section.return_value["scenes"]["managed_hashes"] = [csv.key_hash("word")]
-        schema = engine.payload(loc)["schema"]
-        entry = {"engine": engine.NAME, "payload_schema": schema}
-        self.assertTrue(catalog.supported(entry))
-        with mock.patch.object(payload, "SCHEMA", 7):
-            self.assertFalse(catalog.supported(entry))
+        loc.section.return_value = {"scenes": {"extra_keys": ["word"]}}
+        result = engine.payload(loc)
+        self.assertNotIn("schema", result)
+        self.assertEqual(result["textasset_csv"]["scenes"]["extra_keys"], ["word"])
 
 
 class SceneInputsTest(unittest.TestCase):

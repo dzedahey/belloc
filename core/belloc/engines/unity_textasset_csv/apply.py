@@ -11,11 +11,7 @@ from .common import SECTION
 
 
 def payload(loc: Loc) -> dict:
-    section = loc.section(SECTION)
-    result = {"textasset_csv": section, "source_lang": loc.source_lang}
-    if section.get("scenes", {}).get("managed_hashes"):
-        result["schema"] = 8  # стары лаўнчар прапусціў бы ключы ўводу
-    return result
+    return {"textasset_csv": loc.section(SECTION), "source_lang": loc.source_lang}
 
 
 def check_path(payload: dict) -> str:

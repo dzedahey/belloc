@@ -20,7 +20,6 @@ import struct
 
 import UnityPy
 
-from ...install.paths import inside
 from . import scene_text
 from ..unity.bundles import save
 
@@ -155,16 +154,10 @@ def scan_scenes(s: dict, src: str, rows, data_dir: str) -> dict[str, list[str]]:
     extra = set(c.get("include_hashes", []))
     found = scene_text.scan(data_dir, known, c.get("ignore", []), c.get("ignore_re", []),
                             include=lambda t: key_hash(t) in extra)
-    wanted = set(c.get("managed_hashes", []))
-    if wanted:
-        from .managed import user_strings
-        path = inside(data_dir, "Managed", "Assembly-CSharp.dll")
-        with open(path, "rb") as f:
-            for literal in user_strings(f.read()):
-                # ChatBox адкідае нік перад пошукам у табліцы.
-                text = re.sub(r"^<[^>]+> ", "", literal)
-                if text not in exact and key_hash(text) in wanted:
-                    found.setdefault(text, ["ключ лакалізацыі з кода"])
+    # Для дакладнага пошуку ключ з іншым рэгістрам — асобны запіс.
+    for text in c.get("extra_keys", []):
+        if text not in exact:
+            found.setdefault(text, ["дадатковы ключ лакалізацыі"])
     return found
 
 
