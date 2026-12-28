@@ -148,13 +148,16 @@ PYTHONPATH=core QT_QPA_PLATFORM=offscreen .venv/bin/python -X utf8 -m unittest d
 На Linux тэсты ідуць так жа, як на Windows; прапускаюцца толькі тыя, што правяраюць
 `tasklist.exe` і ярлыкі Windows.
 
-Аўтаматычна, на кожную змену кода, CI правярае:
+Праверкі CI запускаюцца ў PR. Пасля зліцця ў `main` яны не паўтараюцца.
 
-- `windows-latest` і `ubuntu-latest` — тэсты (`ci.yml`);
+- **Windows і Ubuntu** — у кожным PR запускаюцца тэсты, у тым ліку праверка подпісу
+  і змесціва каталога без спампоўвання пакетаў (`ci.yml`).
 - **Fedora, Debian 13, Ubuntu 24.04, Arch і openSUSE Tumbleweed** — шлях з гэтага дакумента ў
   чыстым кантэйнеры: пакеты дыстрыбутыва, venv і pip, імпарт PySide6, тэсты і
-  `--selftest` (`distros.yml`; таксама раз на тыдзень — новы Python у Arch і Fedora);
-- **NixOS** — зборка flake і `--selftest` (`nix.yml`).
+  `--selftest`. Праверка запускаецца пры зменах ядра, лаўнчара, усталёўшчыка, тэстаў,
+  `pyproject.toml` ці `distros.yml`, а таксама раз на тыдзень. Яе можна запусціць і ўручную.
+- **NixOS** — зборка flake і `--selftest` пры зменах ядра, лаўнчара, `pyproject.toml`,
+  файлаў Nix ці `nix.yml`.
 
 Steam і гульняў у CI няма: тэсты працуюць на выдуманых бібліятэках і гульнях. Сапраўдны Steam
 (дыстрыбутыва, Flatpak, Steam Deck) правяраецца ўручную перад рэлізам — па чэклісце з шаблона
