@@ -22,5 +22,8 @@ telltale = ["numpy==2.5.5", "Pillow", "texture2ddecoder", "etcpak", "opencv-pyth
 release = ["pyinstaller==6.22.3"]
 launcher = ["PySide6-Essentials==6.12.0"]                 # акно лаўнчара (launcher/app.py)                          # belloc package: усталёўшчык .exe
 
+[tool.setuptools.package-data]
+"belloc.engines.twag" = ["BuildLabels.cs", "CECIL-LICENSE.txt"]
+
 [tool.setuptools.packages.find]
 where = ["core"]

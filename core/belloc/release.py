@@ -305,6 +305,9 @@ def build(loc: Loc) -> str:
     if "ooz" in getattr(engine, "PYINSTALLER", []):
         oodle.check()                    # у exe — толькі наша зборка pyooz (GPL: зыходнікі побач)
     tools = retoc.bundle_args() if loc.engine == "unreal-iostore" else []
+    if loc.engine == "unity-twag":
+        from . import twag_tools
+        tools = twag_tools.bundle_args()
     work = os.path.join(loc.build, "package")
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
