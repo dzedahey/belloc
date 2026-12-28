@@ -11,7 +11,12 @@ from .common import SECTION
 
 
 def payload(loc: Loc) -> dict:
-    return {"textasset_csv": loc.section(SECTION), "source_lang": loc.source_lang}
+    section = loc.section(SECTION)
+    result = {"textasset_csv": section, "source_lang": loc.source_lang}
+    scenes = section.get("scenes", {})
+    if scenes.get("extra_keys") or scenes.get("include_hashes"):
+        result["schema"] = 8  # стары лаўнчар прапусціў бы частку моўнай табліцы
+    return result
 
 
 def check_path(payload: dict) -> str:

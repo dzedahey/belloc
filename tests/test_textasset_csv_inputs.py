@@ -2,6 +2,7 @@
 import unittest
 from unittest import mock
 
+from belloc import catalog, payload
 from belloc.engines import unity_textasset_csv as engine
 from belloc.engines.unity_textasset_csv import scene_text, textasset_csv as csv
 
@@ -26,12 +27,27 @@ class ExtraKeysTest(unittest.TestCase):
     def test_no_extra_keys(self):
         self.assertEqual(self.scan([], ["word"]), {})
 
-    def test_payload_keeps_base_schema(self):
+    def test_additional_scene_keys_require_schema_8(self):
         loc = mock.Mock(source_lang="en")
-        loc.section.return_value = {"scenes": {"extra_keys": ["word"]}}
-        result = engine.payload(loc)
-        self.assertNotIn("schema", result)
-        self.assertEqual(result["textasset_csv"]["scenes"]["extra_keys"], ["word"])
+        for field in ("extra_keys", "include_hashes"):
+            with self.subTest(field=field):
+                scenes = {field: ["word" if field == "extra_keys" else csv.key_hash("word")]}
+                loc.section.return_value = {"scenes": scenes}
+                result = engine.payload(loc)
+                self.assertEqual(result["textasset_csv"]["scenes"], scenes)
+                self.assertEqual(result["schema"], 8)
+                entry = {"engine": engine.NAME, "payload_schema": result["schema"]}
+                self.assertTrue(catalog.supported(entry))
+                with mock.patch.object(payload, "SCHEMA", 7):
+                    self.assertFalse(catalog.supported(entry))
+
+    def test_legacy_payload_keeps_base_schema(self):
+        loc = mock.Mock(source_lang="en")
+        for section in ({}, {"scenes": {"ignore": ["word"]}},
+                        {"scenes": {"extra_keys": [], "include_hashes": []}}):
+            with self.subTest(section=section):
+                loc.section.return_value = section
+                self.assertNotIn("schema", engine.payload(loc))
 
 
 class SceneInputsTest(unittest.TestCase):
