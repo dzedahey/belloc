@@ -807,21 +807,21 @@
    },
    "engine": "csv-folder",
    "payload_schema": 1,
-   "version": "0.9.1",
-   "date": "2026-12-27",
-   "changes": "Толькі для галінкі localization у Steam. Скарочаны подпісы інтэрфейсу, удакладнены падказкі і правілы спасылак на гульнявы слоўнік.",
+   "version": "0.9.2",
+   "date": "2026-12-28",
+   "changes": "Толькі для галінкі localization у Steam. Скарочаны подпісы пры павышэнні ўзроўню, выпраўлены спасылкі ў выразах «як мага» і «ў мінулым месяцы». Удакладнены жарт у картцы гобліна.",
    "contents": "Пераклад працуе толькі на галінцы localization у Steam. Зачыніце гульню. У бібліятэцы Steam націсніце правай кнопкай мышы на Esoteric Ebb. Выберыце Properties → Game Versions & Betas → localization (Localization Branch). Дачакайцеся абнаўлення гульні і ўсталюйце пераклад. У гульні выберыце Settings → Language → Беларуская. Перакладзены дыялогі, заданні і інтэрфейс — усяго 81846 радкоў.",
    "steam_buildid": "25937589",
    "exe": "Esoteric Ebb.exe",
    "language_name": "Беларуская",
    "replaces": null,
    "credits": "Нейрапераклад: мадэль GPT-6.3 Astra High. Кіраўнік праекта: Віталь Аляхновіч. Пераклад прайшоў рэдактуру, і жывая вычытка працягваецца.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.1",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.2",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2057760/3fc3e737678a0d5db6816609bec2c9c6f2c11a88/header.jpg?t=1797418909",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/esoteric-ebb-v0.9.1/esoteric-ebb-0.9.1.zip",
-    "sha256": "a87fb5cc530f44da6bdba2d7ed8e9c4f7385731f421c9779e3c9dedb28c3a8d6",
-    "size": 3271024
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/esoteric-ebb-v0.9.2/esoteric-ebb-0.9.2.zip",
+    "sha256": "85edc67857e6599327ae9e43b62673ade69fb12e549398781685bbb4df01b7f4",
+    "size": 3271111
    },
    "probe": {
     "schema": 1,
@@ -830,7 +830,7 @@
     "game": "Esoteric Ebb",
     "steam_appid": 2057760,
     "steam_buildid": "25937589",
-    "version": "0.9.1",
+    "version": "0.9.2",
     "from_original": "\\A[^\\w\\[\\]]+\\Z|\\[\\]|(?<=\"</i>)[\\s\\S]+|[âêąę]\\b|(?<![</=\\w])(?:\\w(?:[^\\[\\]<>\"«»!?()'.âêąę-]|[âêąę](?=\\w)|(?<=\\w)['-](?=\\w))*[^\\Wâêąę]|\\w)",
     "csv_folder": {
      "dir": "Esoteric Ebb_Data/StreamingAssets/Localization",
@@ -849,7 +849,7 @@
       "Glossary_AdditionalMatchRule_4": "Грамадзянства,Грамадзянствам",
       "Glossary_AdditionalMatchRule_8": "Азгаліст,Азгаліста,Азгалістам,Азгалістамі,Азгалістаў,Азгалістка,Азгалістку,Азгалісты",
       "Glossary_AdditionalMatchRule_9": "Норвік,Норвіка,Норвікам,Норвіку",
-      "Glossary_AdditionalMatchRule_13": "Маг,Мага,Магам,Магамі,Магаў,Магі",
+      "Glossary_AdditionalMatchRule_13": "Маг,Магам,Магамі,Магаў,Магі,мага{.}{?}{ голымі}{ лепшых}{ высокага}{ (},{гэтага }{такога }{легендарнага }мага,@мага{-},@Мага{-}",
       "Glossary_AdditionalMatchRule_14": "Тольстад,Тольстада,Тольстадам,Тольстадзе,Тольстаду",
       "Glossary_AdditionalMatchRule_16": "Ватэрлейн,Ватэрлейна,Ватэрлейнам,Ватэрлейне,Ватэрлейну",
       "Glossary_AdditionalMatchRule_17": "Узбярэжжа,Узбярэжжам",
@@ -966,7 +966,7 @@
       "Glossary_AdditionalMatchRule_378": "Аднаўленне,Аднаўленнем",
       "Glossary_AdditionalMatchRule_381": "Патрыярх,Патрыярха,Патрыярхам,Патрыярхаў,Патрыярху,Патрыярхі",
       "Glossary_AdditionalMatchRule_383": "Нотык,Нотыка,Нотыкам",
-      "Glossary_AdditionalMatchRule_386": "Месяц,Месяца,Месяцамі,Месяцаў,Месяцы",
+      "Glossary_AdditionalMatchRule_386": "@Месяц,Месяца,{Крывавы }{КРЫВАВЫ }{бачыш }{ноч }{ні }месяц,{на небе }месяцы",
       "Glossary_AdditionalMatchRule_387": "Сонца,Сонцам",
       "Glossary_AdditionalMatchRule_389": "Гірыкут,Гірыкута",
       "Glossary_AdditionalMatchRule_391": "Мінатаўр,Мінатаўра",
@@ -1053,6 +1053,11 @@
    },
    "added": "2026-12-27",
    "history": [
+    {
+     "version": "0.9.1",
+     "date": "2026-12-27",
+     "changes": "Толькі для галінкі localization у Steam. Скарочаны подпісы інтэрфейсу, удакладнены падказкі і правілы спасылак на гульнявы слоўнік."
+    },
     {
      "version": "0.9.0",
      "date": "2026-12-27",
