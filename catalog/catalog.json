@@ -1398,30 +1398,31 @@
     "steam": 405640
    },
    "engine": "unity-textasset-csv",
-   "payload_schema": 1,
-   "version": "1.0",
-   "date": "2026-11-02",
-   "changes": "",
-   "contents": "Перакладзены ўвесь тэкст з моўнай табліцы гульні (дыялогі, меню, загадкі, дасягненні) і надпісы ў сцэнах — код у галаваломках, вокны, кнопкі (усяго радкоў: 1232). Карцінкі з тэкстам і тытры застаюцца англійскімі. Калі гульня просіць нешта напісаць, пішыце па-беларуску (часцей за ўсё падыходзіць і руская раскладка).",
+   "payload_schema": 8,
+   "version": "1.1",
+   "date": "2026-12-28",
+   "changes": "Адрэдагавалі дыялогі, меню і падказкі, дапоўнілі пераклад надпісаў у сцэнах і палепшылі распазнаванне беларускага ўводу.",
+   "contents": "Перакладзены ўвесь тэкст з моўнай табліцы гульні (дыялогі, меню, загадкі, дасягненні) і надпісы ў сцэнах — код у галаваломках, вокны, кнопкі (усяго радкоў: 1254). Карцінкі з тэкстам і цітры застаюцца англійскімі. Калі гульня просіць нешта напісаць, пішыце па-беларуску (часцей за ўсё падыходзіць і руская раскладка).",
    "steam_buildid": "25928685",
    "exe": "PonyIsland.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
    "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/pony-island-v1.0",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/pony-island-v1.1",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg?t=1791477267",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/pony-island-v1.0/pony-island-1.0.zip",
-    "sha256": "1b7a62c25a2d429af8c7af046abce41942a3cb249f5120c62ce8d7ed606e1adb",
-    "size": 35251
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/pony-island-v1.1/pony-island-1.1.zip",
+    "sha256": "1f4d1773db50cb850cae1373f5db0bb8650d07a27c990b68fc02bba3ccc208c0",
+    "size": 35641
    },
    "probe": {
-    "schema": 1,
+    "schema": 8,
     "engine": "unity-textasset-csv",
     "game_id": "pony-island",
     "game": "Pony Island",
     "steam_appid": 405640,
     "steam_buildid": "25928685",
-    "version": "1.0",
+    "version": "1.1",
     "textasset_csv": {
      "data_dir": "PonyIsland_Data",
      "assets": "resources.assets",
@@ -1505,12 +1506,31 @@
        "^[0-9A-Z]{5}-[0-9A-Z]{5}-",
        "^<color=#909090FF>u just said",
        "^<color=#509BB9FF>tasha"
+      ],
+      "include_hashes": [
+       "a496b207cb14702f",
+       "a699d1b0d7877fd5",
+       "254d92a293fc1b14"
+      ],
+      "extra_keys": [
+       "IT",
+       "RIGHT?",
+       "A man must have a code...",
+       "father",
+       "Father?",
+       "baphomet"
       ]
      }
     },
     "source_lang": "en"
    },
-   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg?t=1791477267"
+   "history": [
+    {
+     "version": "1.0",
+     "date": "2026-11-02",
+     "changes": ""
+    }
+   ]
   },
   "probably-stolen": {
    "name": "Probably Stolen",
