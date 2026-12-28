@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.9.3",
-  "date": "2026-12-27",
-  "changes": "Спампоўка лаўнчара і перакладаў больш не ламаецца пры абрыве сувязі: працягваецца з таго ж месца. Пры абнаўленні лаўнчара відаць, колькі ўжо спампавана. Блок шрыфтоў Esoteric Ebb прыбраны.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.3",
+  "version": "0.9.4",
+  "date": "2026-12-28",
+  "changes": "Лаўнчар падтрымлівае пераклад Pony Island 1.1. Цяпер ён дадае ў моўную табліцу гульні кароткія надпісы са сцэн і дадатковыя ключы для рэплік і ўводу.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.9.4",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.3/belloc-launcher_0.9.3.zip",
-   "sha256": "2082e0e91a1058a1c5b5aabbd84eb5a1d0fa507596d89b25af8ae0cb0d2ca98c",
-   "size": 111556485
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.9.4/belloc-launcher_0.9.4.zip",
+   "sha256": "a92afa553f015d1f22ae7c1314c680a3d73b4fdfda92501d5be7c98203cacd30",
+   "size": 111014313
   }
  },
  "games": {
@@ -1644,5 +1644,5 @@
    "added": "2026-12-27"
   }
  },
- "updated": "2026-12-27"
+ "updated": "2026-12-28"
 }
