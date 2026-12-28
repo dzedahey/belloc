@@ -11,6 +11,9 @@
   target       "ru"                         — чый слупок перапісвае apply
   sections     {"MAIN MENU": "01-menu", …}  — загаловак у слупку заўваг → табліца
   scenes       {"ignore": […], "ignore_re": […]}  — надпісы сцэн па-за CSV (scene_text.py)
+               include_hashes — дадатковыя надпісы, у якіх замала літар для адбору
+               managed_hashes — ключы, якіх бракуе ў CSV, з патоку #US лакальнай
+               Assembly-CSharp.dll (толькі чытанне). Абодва спісы змяшчаюць хэшы.
   patch        {"files": ["level0", …],      — іншыя файлы, апроч assets
                 "fonts": ["…"],              — Font-асеты, куды дадаць І/і/Ў/ў (dyn_fonts.py)
                 "ui_text": {"Pусский": "Беларуская"}}  — замены радкоў у MonoBehaviour
