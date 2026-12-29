@@ -1588,21 +1588,21 @@
    },
    "engine": "unity-localization",
    "payload_schema": 1,
-   "version": "1.3",
-   "date": "2026-12-25",
-   "changes": "Новыя мадыфікатары, кантрольныя пункты перад босамі і ўдакладненае апісанне пісталета.",
+   "version": "1.4",
+   "date": "2026-12-29",
+   "changes": "Адрэдагавалі 380 радкоў. Удакладнілі рэплікі, апісанні прадметаў, падказкі і ўмовы адкрыцця бонусаў.",
    "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, нататкі, прадметы, меню, падказкі (усяго радкоў: 3470). Надпісы, намаляваныя на тэкстурах (шыльды, коміксы), застаюцца англійскімі.",
    "steam_buildid": "27470357",
    "exe": "Carpenter.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
    "credits": "Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.3",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.4",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/2ce661be5b6e60b8fcc92ecdf3f9dc2dca2a9037/header.jpg?t=1793974979",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.3/silver-pines-1.3.zip",
-    "sha256": "9b69f98aff08a1254fc98bdb351f7af1a3b4450924f2a1ff44f2b1ba9a254110",
-    "size": 99037
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.4/silver-pines-1.4.zip",
+    "sha256": "540c64e8e2c695c132a8fe02347c19db9338321a39661b47169f6cf3641fd508",
+    "size": 98893
    },
    "probe": {
     "schema": 1,
@@ -1611,7 +1611,7 @@
     "game": "Silver Pines",
     "steam_appid": 2333000,
     "steam_buildid": "27470357",
-    "version": "1.3",
+    "version": "1.4",
     "bundles_dir": "Carpenter_Data/StreamingAssets/aa/StandaloneWindows64",
     "locale": "ru",
     "font_bundles": [
@@ -1623,7 +1623,14 @@
      "resources.assets"
     ],
     "crc_catalog": null
-   }
+   },
+   "history": [
+    {
+     "version": "1.3",
+     "date": "2026-12-25",
+     "changes": "Новыя мадыфікатары, кантрольныя пункты перад босамі і ўдакладненае апісанне пісталета."
+    }
+   ]
   },
   "the-witcher-adventure-game": {
    "name": "The Witcher Adventure Game",
